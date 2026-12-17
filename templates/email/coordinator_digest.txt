@@ -1,0 +1,8 @@
+{% autoescape off %}{{ projects|length }} project{{ projects|length|pluralize }} start within the reminder window with monuments that are not yet referenced ({{ today|date:"F j, Y" }}):
+
+{% for p in projects %}- {{ p.number }} {{ p.name }}
+    {{ p.countdown_label }}; {{ p.n_waiting }} monument{{ p.n_waiting|pluralize }} waiting; {{ p.get_stage_display }}
+    {{ site_url }}{{ p.get_absolute_url }}
+{% endfor %}
+{{ agency_name }} - Cornerwatch
+{% endautoescape %}

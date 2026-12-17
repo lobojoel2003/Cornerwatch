@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Acknowledge request · {{ project.number }}{% endblock %}
+{% block page_class %}page--narrow{% endblock %}
+{% block content %}
+<div class="pagehead"><div><div class="eyebrow">{{ agency_name }}</div><h1>Monument perpetuation: {{ project.number }}</h1><p>{{ project.name }} · {{ project.countdown_label }}{% if project.start_date %} ({{ project.start_date|date:"M j, Y" }}){% endif %}</p></div></div>
+{% if req.acknowledged_at %}
+<div class="alert alert--success" style="margin-bottom:18px">Acknowledged by {{ req.acknowledged_by|default:req.recipient_email }} on {{ req.acknowledged_at|date:"M j, Y" }}. Thank you.</div>
+{% else %}
+<section class="card" style="margin-bottom:18px"><div class="card__body">
+  <p>Please confirm that a licensed land surveyor or civil engineer will reference the monuments below before construction, reset them afterwards, and file corner records with the county surveyor.</p>
+  <form method="post" class="form">
+    {% csrf_token %}
+    {% include "partials/field.html" with field=form.name %}
+    {% include "partials/field.html" with field=form.note %}
+    <div><button class="btn btn--primary" type="submit">Acknowledge request</button></div>
+  </form>
+</div></section>
+{% endif %}
+<section class="card">
+  <div class="card__head"><h2>{{ targets|length }} monument{{ targets|length|pluralize }}</h2></div>
+  <div class="card__body card__body--flush table-wrap">
+    <table class="table">
+      <thead><tr><th>Monument</th><th>Type</th><th>Location</th><th>Status</th></tr></thead>
+      <tbody>{% for p in targets %}<tr><td class="id">{{ p.monument.identifier }}</td><td class="small">{{ p.monument.get_kind_display }}</td><td class="mono small">{{ p.monument.geom.y|floatformat:6 }}, {{ p.monument.geom.x|floatformat:6 }}</td><td><span class="pill pill--{{ p.status }}">{{ p.get_status_display }}</span></td></tr>{% endfor %}</tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

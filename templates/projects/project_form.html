@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Edit {{ project.number }}{% endblock %}
+{% block page_class %}page--narrow{% endblock %}
+{% block content %}
+<div class="breadcrumb"><a href="{% url 'project-list' %}">Projects</a> / <a href="{{ project.get_absolute_url }}">{{ project.number }}</a> / Edit</div>
+<div class="pagehead"><div><h1>Edit project</h1><p>Engineer contact and schedule drive requests and countdowns. Change the work zone geometry by re-importing or in the admin.</p></div></div>
+<section class="card"><div class="card__body">
+  <form method="post" class="form form--2">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    {% include "partials/field.html" with field=form.name span=True %}
+    {% include "partials/field.html" with field=form.kind %}
+    {% include "partials/field.html" with field=form.fiscal_year %}
+    {% include "partials/field.html" with field=form.engineer_name %}
+    {% include "partials/field.html" with field=form.engineer_email %}
+    {% include "partials/field.html" with field=form.start_date %}
+    {% include "partials/field.html" with field=form.end_date %}
+    {% include "partials/field.html" with field=form.agency %}
+    {% include "partials/field.html" with field=form.contractor %}
+    {% include "partials/field.html" with field=form.description span=True %}
+    <div class="btn-row span-2"><button class="btn btn--primary" type="submit">Save</button><a class="btn" href="{{ project.get_absolute_url }}">Cancel</a></div>
+  </form>
+</div></section>
+{% endblock %}

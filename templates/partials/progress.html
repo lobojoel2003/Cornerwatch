@@ -1,0 +1,4 @@
+<div class="progress" role="img" aria-label="{{ filed }} of {{ total }} corner records filed, {{ ref_only }} referenced, {{ waiting }} waiting">
+  <i class="p-filed" style="width: {{ filed_pct }}%"></i><i class="p-ref" style="width: {{ ref_pct }}%"></i><i class="p-wait" style="width: {{ wait_pct }}%"></i>
+</div>
+<div class="progress-label">{{ filed }}/{{ total }} filed{% if waiting %} · {{ waiting }} waiting{% endif %}</div>

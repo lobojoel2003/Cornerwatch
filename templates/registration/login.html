@@ -1,0 +1,20 @@
+{% extends "base.html" %}{% load static %}
+{% block title %}Sign in{% endblock %}
+{% block main %}
+<div class="auth">
+  <div class="card auth__card">
+    <div class="auth__brand">
+      <img src="{% static 'img/logo.svg' %}" alt="">
+      <div><h1 style="margin:0;font-size:1.4rem">Cornerwatch</h1><div class="muted small">Protecting survey monuments from road work</div></div>
+    </div>
+    {% if form.errors %}<div class="alert alert--error" style="margin-bottom:14px">Your username and password did not match. Please try again.</div>{% endif %}
+    <form method="post" class="form">
+      {% csrf_token %}
+      <div class="field"><label for="id_username">Username</label>{{ form.username }}</div>
+      <div class="field"><label for="id_password">Password</label>{{ form.password }}</div>
+      <input type="hidden" name="next" value="{{ next }}">
+      <button class="btn btn--primary" type="submit">Sign in</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

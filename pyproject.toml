@@ -1,0 +1,89 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cornerwatch"
+dynamic = ["version"]
+description = "Match upcoming road work to the survey monuments inside it and follow each monument until its corner record is filed."
+readme = "README.md"
+license = "AGPL-3.0-or-later"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+authors = [{ name = "Joel Stain Lobo" }]
+keywords = ["surveying", "monument preservation", "corner records", "gis", "postgis", "django"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Framework :: Django",
+    "Framework :: Django :: 5.2",
+    "Intended Audience :: Government",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: GIS",
+]
+dependencies = [
+    "Django>=5.2,<5.3",
+    "psycopg[binary]>=3.2",
+    "dj-database-url>=2.3",
+    "gunicorn>=23",
+    "whitenoise>=6.8",
+    "Pillow>=11",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-django>=4.9", "pytest-cov>=6", "ruff>=0.9"]
+
+[project.urls]
+Homepage = "https://github.com/lobojoel2003/Cornerwatch"
+Issues = "https://github.com/lobojoel2003/Cornerwatch/issues"
+Changelog = "https://github.com/lobojoel2003/Cornerwatch/blob/main/CHANGELOG.md"
+
+[tool.setuptools.dynamic]
+version = { attr = "cornerwatch.__version__" }
+
+[tool.setuptools.packages.find]
+include = ["cornerwatch*", "monuments*", "projects*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = ["*/migrations/*", "static/vendor"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "DJ", "S", "SIM", "C4", "PIE", "RUF"]
+ignore = [
+    "S101",   # assert is fine in tests
+    "S603",   # subprocess with a fixed argv (git rev-parse)
+    "S607",   # partial executable path for git
+    "S608",   # SQL is built from constants only; values are always parameters
+    "RUF012", # Django class attributes
+    "RUF001", "RUF002", "RUF003",  # surveyors write degree and prime symbols
+    "DJ001",  # blank CharFields are intentional
+    "RUF005", # list concatenation reads better for role definitions
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S105", "S106", "S108", "E501"]
+"projects/demo.py" = ["E501", "S311", "S107"]  # synthetic data tables; random is not used for security
+
+[tool.ruff.lint.isort]
+known-first-party = ["cornerwatch", "monuments", "projects"]
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "tests.settings"
+python_files = ["test_*.py"]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+filterwarnings = ["ignore::DeprecationWarning:pkg_resources"]
+
+[tool.coverage.run]
+source = ["cornerwatch", "monuments", "projects"]
+omit = ["*/migrations/*", "*/asgi.py", "*/wsgi.py"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+precision = 1

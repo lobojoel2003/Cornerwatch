@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Offline{% endblock %}
+{% block content %}
+<div class="card" style="max-width:560px;margin:40px auto"><div class="card__body">
+  <h1>You are offline</h1>
+  <p>This page has not been saved on this device. Field packets you opened with <strong>Save for offline</strong> are still available, and observations you record are kept on this device and uploaded when you reconnect.</p>
+  <button class="btn btn--primary" onclick="location.reload()">Try again</button>
+</div></div>
+{% endblock %}

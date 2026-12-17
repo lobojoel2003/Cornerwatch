@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Monument perpetuation required</title></head>
+<body style="margin:0;padding:0;background:#f4f2ec;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:#1d2a33;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f2ec;padding:24px 0;">
+<tr><td align="center">
+<table role="presentation" width="640" cellpadding="0" cellspacing="0" style="background:#ffffff;border-radius:12px;overflow:hidden;border:1px solid #e2ded3;">
+  <tr><td style="background:#16303d;padding:20px 28px;color:#ffffff;">
+    <div style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#e0b55a;">{% if is_reminder %}Reminder &middot; {% endif %}Monument perpetuation required</div>
+    <div style="font-size:20px;font-weight:700;margin-top:6px;">{{ project.number }} {{ project.name }}</div>
+    <div style="font-size:14px;margin-top:6px;color:#cfdbe2;">{{ countdown }}{% if project.start_date %} &middot; {{ project.start_date|date:"F j, Y" }}{% endif %}</div>
+  </td></tr>
+  <tr><td style="padding:24px 28px;font-size:15px;line-height:1.55;">
+    <p style="margin:0 0 12px;">{% if request.recipient_name %}{{ request.recipient_name }},{% else %}Hello,{% endif %}</p>
+    <p style="margin:0 0 12px;">The work zone for this project contains <strong>{{ targets|length }} survey monument{{ targets|length|pluralize }}</strong> that control property lines or street alignments. {{ statute }} requires that they be located and referenced by a licensed land surveyor or civil engineer before the street is improved or resurfaced, reset afterwards, and that corner records be filed with the county surveyor.</p>
+    <ol style="margin:0 0 16px;padding-left:20px;">
+      <li><strong>Before construction:</strong> tie out each monument to at least two durable reference marks and file a corner record of the references.</li>
+      <li><strong>After construction:</strong> reset each monument in the new surface (or set witness monuments) and file a corner record.</li>
+      <li><strong>Upload</strong> the filed corner records to Cornerwatch. The project closes when every monument has its post-construction record.</li>
+    </ol>
+    {% if note %}<div style="background:#fbf6e9;border-left:4px solid #e0b55a;padding:10px 14px;margin:0 0 16px;"><strong>Note from {{ agency_name }}:</strong><br>{{ note|linebreaksbr }}</div>{% endif %}
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;font-size:13px;">
+      <tr style="background:#f4f2ec;"><th align="left" style="padding:8px;border-bottom:1px solid #e2ded3;">Monument</th><th align="left" style="padding:8px;border-bottom:1px solid #e2ded3;">Type</th><th align="left" style="padding:8px;border-bottom:1px solid #e2ded3;">Location</th></tr>
+      {% for p in targets %}
+      <tr><td style="padding:8px;border-bottom:1px solid #efece4;font-family:Menlo,Consolas,monospace;font-weight:600;">{{ p.monument.identifier }}</td>
+          <td style="padding:8px;border-bottom:1px solid #efece4;">{{ p.monument.get_kind_display }}{% if p.monument.corner_type %}<br><span style="color:#5c6b7a;">{{ p.monument.corner_type }}</span>{% endif %}</td>
+          <td style="padding:8px;border-bottom:1px solid #efece4;font-family:Menlo,Consolas,monospace;">{{ p.monument.geom.y|floatformat:6 }}, {{ p.monument.geom.x|floatformat:6 }}</td></tr>
+      {% endfor %}
+    </table>
+    <p style="margin:16px 0 0;color:#5c6b7a;font-size:13px;">A CSV of these monuments is attached.</p>
+    <p style="margin:24px 0 8px;">
+      <a href="{{ ack_url }}" style="display:inline-block;background:#0f6b6e;color:#ffffff;text-decoration:none;padding:11px 18px;border-radius:8px;font-weight:600;">Acknowledge request</a>
+      &nbsp;<a href="{{ project_url }}" style="color:#0f6b6e;">Open project</a>
+      &nbsp;&middot;&nbsp;<a href="{{ field_url }}" style="color:#0f6b6e;">Field packet</a>
+    </p>
+  </td></tr>
+  <tr><td style="padding:14px 28px;background:#faf9f5;color:#5c6b7a;font-size:12px;border-top:1px solid #e2ded3;">{{ agency_name }} &middot; Sent by Cornerwatch</td></tr>
+</table>
+</td></tr></table>
+</body>
+</html>

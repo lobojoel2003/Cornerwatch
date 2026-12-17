@@ -1,0 +1,39 @@
+{% extends "base.html" %}{% load static %}
+{% block title %}Map{% endblock %}
+{% block head %}<link rel="stylesheet" href="{% static 'vendor/maplibre-gl/maplibre-gl.css' %}">{% endblock %}
+{% block main %}
+<div class="map-shell">
+  <aside class="map-side" aria-label="Projects">
+    <div class="map-side__head">
+      <h1>Work zones</h1>
+      <div class="muted small" id="map-summary">Loading projects…</div>
+      <div class="chips" role="group" aria-label="Filter projects">
+        <button class="chip" type="button" data-filter="action" aria-pressed="true">Needs action <b data-count="action"></b></button>
+        <button class="chip" type="button" data-filter="upcoming" aria-pressed="false">Upcoming <b data-count="upcoming"></b></button>
+        <button class="chip" type="button" data-filter="all" aria-pressed="false">All open <b data-count="all"></b></button>
+      </div>
+    </div>
+    <ul class="map-list" id="project-list" aria-live="polite"></ul>
+  </aside>
+  <div class="map-canvas">
+    <div id="map" role="region" aria-label="Map of projects and monuments"></div>
+    <div class="legend" aria-label="Legend">
+      <h3>Projects</h3>
+      <ul>
+        {% for key, label, color in urgency_legend %}<li><span class="sw" style="--sw: {{ color }}"></span>{{ label }}</li>{% endfor %}
+      </ul>
+      <h3>Monuments</h3>
+      <ul>
+        {% for key, label, color in status_legend %}<li><span class="dot" style="--sw: {{ color }}"></span>{% if key %}{{ label }}{% else %}Not in an open project{% endif %}</li>{% endfor %}
+      </ul>
+    </div>
+  </div>
+</div>
+{{ map_config|json_script:"map-config" }}
+{% endblock %}
+{% block footer %}{% endblock %}
+{% block scripts %}
+<script src="{% static 'vendor/maplibre-gl/maplibre-gl.js' %}"></script>
+<script src="{% static 'js/mapstyle.js' %}"></script>
+<script src="{% static 'js/map.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}{{ monument.identifier }}{% endblock %}
+{% block content %}
+<div class="breadcrumb"><a href="{% url 'monument-list' %}">Monuments</a> / {{ monument.identifier }}</div>
+<div class="pagehead">
+  <div>
+    <div class="eyebrow">{{ monument.get_kind_display }}{% if monument.corner_type %} · {{ monument.corner_type }}{% endif %}</div>
+    <h1 class="mono">{{ monument.identifier }} {% if monument.priority %}<span class="tag">Priority corner</span>{% endif %}</h1>
+    <p>{{ monument.get_condition_display }}{% if monument.last_visited %} · last visited {{ monument.last_visited|date:"M j, Y" }}{% else %} · no recorded visit{% endif %}</p>
+  </div>
+  <div class="btn-row"><a class="btn" href="{{ monument.maps_url }}" target="_blank" rel="noopener">Navigate</a><a class="btn" href="{% url 'map' %}">Map</a></div>
+</div>
+<div class="grid grid--2">
+  <div>
+    <section class="card">
+      <div class="card__head"><h2>Field history</h2><span class="muted small">{{ visits|length }} visit{{ visits|length|pluralize }}</span></div>
+      <div class="card__body">
+        {% for v in visits %}
+        <div style="padding-bottom:14px;margin-bottom:14px;border-bottom:1px solid var(--line-2)">
+          <div><strong>{{ v.visited_on|date:"M j, Y" }}</strong> · {{ v.get_phase_display }} · {{ v.get_finding_display }}</div>
+          <div class="small muted"><a href="{{ v.perpetuation.project.get_absolute_url }}">{{ v.perpetuation.project.number }}</a>{% if v.surveyor_name %} · {{ v.surveyor_name }}{% endif %}</div>
+          {% if v.ties.all %}
+          <table class="ties"><thead><tr><th>Reference mark</th><th>Direction</th><th style="text-align:right">Distance</th></tr></thead>
+            <tbody>{% for t in v.ties.all %}<tr><td>{{ t.reference }}</td><td class="mono small nowrap">{{ t.direction|default:"–" }}</td><td class="num">{{ t.distance_ft|floatformat:2 }} ft</td></tr>{% endfor %}</tbody></table>
+          {% endif %}
+          {% if v.photos.all %}<div class="photos">{% for photo in v.photos.all %}<a href="{{ photo.image.url }}" target="_blank" rel="noopener"><img src="{{ photo.thumb_url }}" alt="Photo of {{ monument.identifier }}" loading="lazy"></a>{% endfor %}</div>{% endif %}
+          {% if v.notes %}<p class="small">{{ v.notes }}</p>{% endif %}
+        </div>
+        {% empty %}<div class="empty">No field visits recorded in Cornerwatch.</div>{% endfor %}
+      </div>
+    </section>
+  </div>
+  <div>
+    <section class="card">
+      <div class="card__head"><h2>Record</h2></div>
+      <div class="card__body">
+        <dl class="facts">
+          <dt>Location</dt><dd class="mono">{{ monument.latitude|floatformat:7 }}, {{ monument.longitude|floatformat:7 }}</dd>
+          <dt>Type</dt><dd>{{ monument.get_kind_display }}</dd>
+          {% if monument.description %}<dt>Description</dt><dd>{{ monument.description }}</dd>{% endif %}
+          {% if monument.record_reference %}<dt>Records</dt><dd>{{ monument.record_reference }}</dd>{% endif %}
+          {% if monument.notes %}<dt>Notes</dt><dd>{{ monument.notes }}</dd>{% endif %}
+          {% if monument.import_batch %}<dt>Source</dt><dd><a href="{{ monument.import_batch.get_absolute_url }}">{{ monument.import_batch.source_name }}</a></dd>{% endif %}
+          {% for key, value in monument.attributes.items %}<dt class="small">{{ key }}</dt><dd class="small">{{ value|default:"–" }}</dd>{% endfor %}
+        </dl>
+      </div>
+    </section>
+    <section class="card">
+      <div class="card__head"><h2>Projects</h2></div>
+      {% if perpetuations %}
+      <ul class="list-plain">{% for p in perpetuations %}<li><span><a class="cell-title" href="{{ p.project.get_absolute_url }}">{{ p.project.name }}</a><span class="cell-sub">{{ p.project.number }} · {{ p.project.start_date|date:"M Y"|default:"unscheduled" }}</span></span><span class="pill pill--{{ p.status }}">{{ p.get_status_display }}</span></li>{% endfor %}</ul>
+      {% else %}<div class="empty">Not inside any project's work zone.</div>{% endif %}
+    </section>
+    {% if records %}
+    <section class="card">
+      <div class="card__head"><h2>Corner records</h2></div>
+      <ul class="list-plain">{% for r in records %}<li><span><a class="id" href="{{ r.document.url }}">{{ r.county_number|default:r.original_filename }}</a><span class="cell-sub">{{ r.get_phase_display }} · {{ r.project.number }}</span></span><span class="small muted">{{ r.filed_on|date:"M j, Y" }}</span></li>{% endfor %}</ul>
+    </section>
+    {% endif %}
+    {% if events %}
+    <section class="card">
+      <div class="card__head"><h2>Timeline</h2></div>
+      <div class="card__body"><ul class="timeline">{% for e in events %}<li class="ev-{{ e.kind }}">{{ e.message }}<time>{{ e.created_at|date:"M j, Y" }}{% if e.project %} · {{ e.project.number }}{% endif %}</time></li>{% endfor %}</ul></div>
+    </section>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

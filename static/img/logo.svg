@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Cornerwatch">
+  <rect width="64" height="64" rx="14" fill="#16303d"/>
+  <path d="M12 23V12h11M41 12h11v11M52 41v11H41M23 52H12V41" fill="none" stroke="#7fd1c7" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="32" cy="32" r="13.5" fill="#e0b55a" stroke="#a8782a" stroke-width="2"/>
+  <circle cx="32" cy="32" r="9" fill="none" stroke="#a8782a" stroke-width="1.2" stroke-dasharray="2.2 2"/>
+  <path d="M32 26.5v11M26.5 32h11" stroke="#5a3f12" stroke-width="2.2" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,117 @@
+{% extends "base.html" %}{% load static cornerwatch %}
+{% block title %}Field packet · {{ project.number }}{% endblock %}
+{% block main %}
+<div class="field-page">
+  {% include "partials/messages.html" %}
+  <div class="breadcrumb no-print"><a href="{{ project.get_absolute_url }}">{{ project.number }}</a> / Field packet</div>
+  <div class="hero" style="grid-template-columns:auto minmax(0,1fr);margin-bottom:6px">
+    {% countdown project %}
+    <div>
+      <h1 style="font-size:1.35rem;margin:0">{{ project.name }}</h1>
+      <div class="muted small">{{ project.number }} · {{ project.n_total }} monument{{ project.n_total|pluralize }} · {{ project.n_waiting }} to reference · {{ project.n_filed }} filed</div>
+    </div>
+  </div>
+
+  <div class="field-bar">
+    <span class="small muted">Tie each monument to at least {{ min_ties }} durable reference marks before construction.</span>
+    <span class="btn-row">
+      <button class="btn btn--sm" type="button" id="save-offline" data-urls="{{ offline_urls|join:' ' }}">Save for offline</button>
+      <button class="btn btn--sm" type="button" onclick="window.print()">Print</button>
+    </span>
+  </div>
+  <div class="outbox" id="outbox" role="status">
+    <span id="outbox-text"></span>
+    <button class="btn btn--sm" type="button" id="outbox-sync">Upload now</button>
+  </div>
+
+  {% for card in cards %}
+  {% with p=card.p m=card.m %}
+  <article class="mcard" id="m{{ p.pk }}" data-perpetuation="{{ p.pk }}">
+    <div class="mcard__head">
+      <div>
+        <div class="mcard__id">{{ m.identifier }}{% if m.priority %} <span class="tag">Priority</span>{% endif %}</div>
+        <div class="small muted">{{ m.get_kind_display }}{% if m.corner_type %} · {{ m.corner_type }}{% endif %}</div>
+      </div>
+      <div style="text-align:right">
+        <span class="pill pill--{{ p.status }}" data-status-pill>{{ p.get_status_display }}</span><br>
+        <span class="pill pill--requested queued-badge" style="margin-top:4px">Queued offline</span>
+      </div>
+    </div>
+    <div class="mcard__body">
+      {% if m.description %}<p class="small" style="margin-bottom:6px">{{ m.description }}</p>{% endif %}
+      <div class="coords">
+        <span>{{ m.geom.y|floatformat:7 }}, {{ m.geom.x|floatformat:7 }}</span>
+        <a class="btn btn--sm no-print" href="{{ m.maps_url }}" target="_blank" rel="noopener">Navigate</a>
+        <button class="btn btn--sm no-print" type="button" data-copy="{{ m.geom.y|floatformat:7 }}, {{ m.geom.x|floatformat:7 }}">Copy</button>
+      </div>
+      {% if m.record_reference %}<div class="small muted">Record: {{ m.record_reference }}</div>{% endif %}
+
+      {% if card.tie_visit %}
+      <table class="ties" aria-label="Ties to reference marks">
+        <thead><tr><th>Reference mark</th><th>Direction</th><th style="text-align:right">Distance</th></tr></thead>
+        <tbody>{% for t in card.tie_visit.ties.all %}<tr><td>{{ t.reference }}</td><td class="mono small nowrap">{{ t.direction|default:"–" }}</td><td class="num">{{ t.distance_ft|floatformat:2 }} ft</td></tr>{% endfor %}</tbody>
+      </table>
+      <div class="small muted">Ties from {{ card.tie_visit.get_phase_display|lower }} visit, {{ card.tie_visit.visited_on|date:"M j, Y" }}{% if card.tie_visit.surveyor_name %} · {{ card.tie_visit.surveyor_name }}{% endif %}</div>
+      {% else %}
+      <p class="small muted" style="margin:8px 0">No ties on file yet.</p>
+      {% endif %}
+
+      {% if card.photos %}
+      <div class="photos">{% for photo in card.photos %}<a href="{{ photo.image.url }}" target="_blank" rel="noopener"><img src="{{ photo.thumb_url }}" alt="{{ m.identifier }} photo, {{ photo.visit.visited_on|date:'M j, Y' }}" loading="lazy"></a>{% endfor %}</div>
+      {% endif %}
+    </div>
+
+    {% if can_record and p.is_open and not project.is_closed %}
+    <details class="visit-form no-print">
+      <summary>Record {% if card.phase == "pre" %}references{% else %}reset{% endif %}</summary>
+      <form method="post" action="{% url 'visit-create' p.pk %}" enctype="multipart/form-data" data-offline-form>
+        {% csrf_token %}
+        <input type="hidden" name="client_uuid" value="">
+        <div class="segmented" role="radiogroup" aria-label="Phase">
+          {% for value, label in phases %}<label><input type="radio" name="phase" value="{{ value }}"{% if value == card.phase %} checked{% endif %}> {{ label|cut:" (reference)"|cut:" (reset)" }}</label>{% endfor %}
+        </div>
+        <div class="form form--2" style="gap:10px">
+          <div class="field"><label for="finding-{{ p.pk }}">Found</label>
+            <select id="finding-{{ p.pk }}" name="finding">{% for value, label in findings %}<option value="{{ value }}"{% if card.phase == "post" and value == "reset" %} selected{% endif %}>{{ label }}</option>{% endfor %}</select></div>
+          <div class="field"><label for="date-{{ p.pk }}">Date</label><input id="date-{{ p.pk }}" type="date" name="visited_on" value="{{ today|date:'Y-m-d' }}"></div>
+        </div>
+        <div class="field">
+          <span class="label">Ties</span>
+          <div class="tie-rows" data-tie-rows>
+            {% for i in "123" %}
+            <div class="tie-row">
+              <input type="text" name="tie_reference" placeholder="Reference mark" aria-label="Reference mark {{ forloop.counter }}" list="ref-marks">
+              <input type="text" name="tie_direction" placeholder="N 45°12' E" aria-label="Direction {{ forloop.counter }}">
+              <input type="text" name="tie_distance" inputmode="decimal" placeholder="ft" aria-label="Distance in feet {{ forloop.counter }}">
+            </div>
+            {% endfor %}
+          </div>
+          <button class="linkbtn small" type="button" data-add-tie>+ Add tie</button>
+        </div>
+        <div class="field"><label for="photos-{{ p.pk }}">Photos</label><input id="photos-{{ p.pk }}" type="file" name="photos" accept="image/*" capture="environment" multiple></div>
+        <div class="form form--2" style="gap:10px">
+          <div class="field"><label for="surveyor-{{ p.pk }}">Surveyor</label><input id="surveyor-{{ p.pk }}" type="text" name="surveyor_name" value="{{ surveyor_name }}" data-remember="surveyor_name"></div>
+          <div class="field"><label for="notes-{{ p.pk }}">Notes</label><input id="notes-{{ p.pk }}" type="text" name="notes"></div>
+        </div>
+        <div class="btn-row"><button class="btn btn--primary" type="submit">Save observation</button><span class="small muted" data-form-status></span></div>
+      </form>
+    </details>
+    {% endif %}
+  </article>
+  {% endwith %}
+  {% empty %}
+  <div class="card"><div class="empty">No monuments in this work zone.</div></div>
+  {% endfor %}
+
+  <datalist id="ref-marks">
+    <option value="Lead and tack in top of curb">
+    <option value="Nail and washer in power pole">
+    <option value="Spike in back of walk">
+    <option value="Chiseled X in curb face">
+    <option value="Nail and tag in fence post">
+    <option value="Brass tag on light standard base">
+  </datalist>
+</div>
+{% endblock %}
+{% block footer %}{% endblock %}
+{% block scripts %}<script src="{% static 'js/field.js' %}"></script>{% endblock %}

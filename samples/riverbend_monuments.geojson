@@ -1,0 +1,1805 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -120.9724703,
+     37.544022
+    ]
+   },
+   "properties": {
+    "PT_NUM": "RB-0100",
+    "MON_TYPE": "6in conc mon",
+    "CORNER": "Centerline intersection",
+    "DESCR": "Ash St and 1st Ave",
+    "RECORD": "Tract 3000",
+    "LAST_VISIT": "1993-04-19"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -120.9724121,
+     37.5458328
+    ]
+   },
+   "properties": {
+    "PT_NUM": "RB-0101",
+    "MON_TYPE": "6in conc mon",
+    "CORNER": "Centerline intersection",
+    "DESCR": "Ash St and 2nd Ave",
+    "RECORD": "Tract 3001",
+    "LAST_VISIT": "2022-08-19"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -120.9723664,
+     37.5476389
+    ]
+   },
+   "properties": {
+    "PT_NUM": "RB-0102",
+    "MON_TYPE": "3in brass disk in well",
+    "CORNER": "Centerline intersection",
+    "DESCR": "Ash St and 3rd Ave",
+    "RECORD": "Tract 3002",
+    "LAST_VISIT": "1994-05-11"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -120.9723168,
+     37.5494628
+    ]
+   },
+   "properties": {
+    "PT_NUM": "RB-0103",
+    "MON_TYPE": "6in conc mon",
+    "CORNER": "Centerline intersection",
+    "DESCR": "Ash St and 4th Ave",
+    "RECORD": "Tract 3003",
+    "LAST_VISIT": "2018-06-13"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -120.9722688,
+     37.5512682
+    ]
+   },
+   "properties": {
+    "PT_NUM": "RB-0104",
+    "MON_TYPE": "Brass disk in conc",
+    "CORNER": "Centerline intersection",
+    "DESCR": "Ash St and 5th Ave",
+    "RECORD": "Tract 3004",
+    "LAST_VISIT": "2011-09-11"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -120.9722139,
+     37.5530765
+    ]
+   },
+   "properties": {
+    "PT_NUM": "RB-0105",
+    "MON_TYPE": "6in conc mon",
+    "CORNER": "Centerline intersection",
+    "DESCR": "Ash St and Riverbend Blvd",
+    "RECORD": "Tract 3005",
+    "LAST_VISIT": "2005-05-17"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -120.9721752,
+     37.5548968
+    ]
+   },
+   "properties": {
+    "PT_NUM": "RB-0106",
+    "MON_TYPE": "6in conc mon",
+    "CORNER": "Centerline intersection",
+    "DESCR": "Ash St and 7th Ave",
+    "RECORD": "Tract 3006",
+    "LAST_VISIT": "2023-05-10"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -120.9721133,
+     37.5567047
+    ]
+   },
+   "properties": {
+    "PT_NUM": "RB-0107",
+    "MON_TYPE": "Brass disk in conc",
+    "CORNER": "Centerline intersection",
+    "DESCR": "Ash St and 8th Ave",
+    "RECORD": "Tract 3007",
+    "LAST_VISIT": "2014-02-16"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -120.9720633,
+     37.5585195
+    ]
+   },
+   "properties": {
+    "PT_NUM": "RB-0108",
+    "MON_TYPE": "3in brass disk in well",
+    "CORNER": "Centerline intersection",
+    "DESCR": "Ash St and 9th Ave",
+    "RECORD": "Tract 3008",
+    "LAST_VISIT": "2014-09-19"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -120.9720145,
+     37.5603294
+    ]
+   },
+   "properties": {
+    "PT_NUM": "RB-0109",
+    "MON_TYPE": "6in conc mon",
+    "CORNER": "Centerline intersection",
+    "DESCR": "Ash St and 10th Ave",
+    "RECORD": "Tract 3009",
+    "LAST_VISIT": "2003-07-19"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -120.9701797,
+     37.5439823
+    ]
+   },
+   "properties": {
+    "PT_NUM": "RB-0110",
+    "MON_TYPE": "6in conc mon",
+    "CORNER": "Centerline intersection",
+    "DESCR": "Birch St and 1st Ave",
+    "RECORD": "Tract 3007",
+    "LAST_VISIT": "1988-04-12"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -120.9701324,
+     37.5458015
+    ]
+   },
+   "properties": {
+    "PT_NUM": "RB-0111",
+    "MON_TYPE": "6in conc mon",
+    "CORNER": "Centerline intersection",
+    "DESCR": "Birch St and 2nd Ave",
+    "RECORD": "Tract 3008",
+    "LAST_VISIT": "1993-07-17"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -120.9700955,
+     37.5476127
+    ]
+   },
+   "properties": {
+    "PT_NUM": "RB-0112",
+    "MON_TYPE": "3in brass disk in well",
+    "CORNER": "Centerline intersection",
+    "DESCR": "Birch St and 3rd Ave",
+    "RECORD": "Tract 3009",
+    "LAST_VISIT": "2016-08-18"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -120.9700446,
+     37.5494178
+    ]
+   },
+   "properties": {
+    "PT_NUM": "RB-0113",
+    "MON_TYPE": "Brass disk in conc",
+    "CORNER": "Centerline intersection",
+    "DESCR": "Birch St and 4th Ave",
+    "RECORD": "Tract 3010",
+    "LAST_VISIT": "2022-09-17"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -120.9699853,
+     37.5512297
+    ]
+   },
+   "properties": {
+    "PT_NUM": "RB-0114",
+    "MON_TYPE": "3in brass disk in well",
+    "CORNER": "Centerline intersection",
+    "DESCR": "Birch St and 5th Ave",
+    "RECORD": "Tract 3011",
+    "LAST_VISIT": "2005-05-10"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -120.9699501,
+     37.5530458
+    ]
+   },
+   "properties": {
+    "PT_NUM": "RB-0115",
+    "MON_TYPE": "6in conc mon",
+    "CORNER": "Centerline intersection",
+    "DESCR": "Birch St and Riverbend Blvd",
+    "RECORD": "Tract 3012",
+    "LAST_VISIT": "2016-09-17"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -120.9698952,
+     37.5548512
+    ]
+   },
+   "properties": {
+    "PT_NUM": "RB-0116",
+    "MON_TYPE": "6in conc mon",
+    "CORNER": "Centerline intersection",
+    "DESCR": "Birch St and 7th Ave",
+    "RECORD": "Tract 3013",
+    "LAST_VISIT": "2018-08-18"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -120.9698385,
+     37.5566675
+    ]
+   },
+   "properties": {
+    "PT_NUM": "RB-0117",
+    "MON_TYPE": "Brass disk in conc",
+    "CORNER": "Centerline intersection",
+    "DESCR": "Birch St and 8th Ave",
+    "RECORD": "Tract 3014",
+    "LAST_VISIT": "2022-01-14"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -120.9697973,
+     37.5584858
+    ]
+   },
+   "properties": {
+    "PT_NUM": "RB-0118",
+    "MON_TYPE": "3in brass disk in well",
+    "CORNER": "Centerline intersection",
+    "DESCR": "Birch St and 9th Ave",
+    "RECORD": "Tract 3015",
+    "LAST_VISIT": "2015-09-14"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -120.9697456,
+     37.5602986
+    ]
+   },
+   "properties": {
+    "PT_NUM": "RB-0119",
+    "MON_TYPE": "Brass disk in conc",
+    "CORNER": "Centerline intersection",
+    "DESCR": "Birch St and 10th Ave",
+    "RECORD": "Tract 3016",
+    "LAST_VISIT": "2017-02-14"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -120.9679044,
+     37.5439416
+    ]
+   },
+   "properties": {
+    "PT_NUM": "RB-0120",
+    "MON_TYPE": "3in brass disk in well",
+    "CORNER": "Centerline intersection",
+    "DESCR": "Cedar St and 1st Ave",
+    "RECORD": "Tract 3014",
+    "LAST_VISIT": "2013-03-17"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -120.967855,
+     37.5457497
+    ]
+   },
+   "properties": {
+    "PT_NUM": "RB-0121",
+    "MON_TYPE": "Brass disk in conc",
+    "CORNER": "Centerline intersection",
+    "DESCR": "Cedar St and 2nd Ave",
+    "RECORD": "Tract 3015",
+    "LAST_VISIT": "2021-02-19"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -120.967808,
+     37.5475641
+    ]
+   },
+   "properties": {
+    "PT_NUM": "RB-0122",
+    "MON_TYPE": "6in conc mon",
+    "CORNER": "Centerline intersection",
+    "DESCR": "Cedar St and 3rd Ave",
+    "RECORD": "Tract 3016",
+    "LAST_VISIT": "1989-09-14"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -120.9677609,
+     37.5493818
+    ]
+   },
+   "properties": {
+    "PT_NUM": "RB-0123",
+    "MON_TYPE": "3in brass disk in well",
+    "CORNER": "Centerline intersection",
+    "DESCR": "Cedar St and 4th Ave",
+    "RECORD": "Tract 3017",
+    "LAST_VISIT": "1987-06-19"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -120.9677133,
+     37.5511982
+    ]
+   },
+   "properties": {
+    "PT_NUM": "RB-0124",
+    "MON_TYPE": "Brass disk in conc",
+    "CORNER": "Centerline intersection",
+    "DESCR": "Cedar St and 5th Ave",
+    "RECORD": "Tract 3018",
+    "LAST_VISIT": "1995-09-13"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -120.9676662,
+     37.5529988
+    ]
+   },
+   "properties": {
+    "PT_NUM": "RB-0125",
+    "MON_TYPE": "6in conc mon",
+    "CORNER": "Centerline intersection",
+    "DESCR": "Cedar St and Riverbend Blvd",
+    "RECORD": "Tract 3019",
+    "LAST_VISIT": "2019-05-11"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -120.967618,
+     37.5548114
+    ]
+   },
+   "properties": {
+    "PT_NUM": "RB-0126",
+    "MON_TYPE": "3in brass disk in well",
+    "CORNER": "Centerline intersection",
+    "DESCR": "Cedar St and 7th Ave",
+    "RECORD": "Tract 3020",
+    "LAST_VISIT": "2006-09-16"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -120.9675692,
+     37.5566234
+    ]
+   },
+   "properties": {
+    "PT_NUM": "RB-0127",
+    "MON_TYPE": "3in brass disk in well",
+    "CORNER": "Centerline intersection",
+    "DESCR": "Cedar St and 8th Ave",
+    "RECORD": "Tract 3021",
+    "LAST_VISIT": "2011-01-11"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -120.9675201,
+     37.5584344
+    ]
+   },
+   "properties": {
+    "PT_NUM": "RB-0128",
+    "MON_TYPE": "Brass disk in conc",
+    "CORNER": "Centerline intersection",
+    "DESCR": "Cedar St and 9th Ave",
+    "RECORD": "Tract 3022",
+    "LAST_VISIT": "2009-01-10"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -120.9674685,
+     37.5602501
+    ]
+   },
+   "properties": {
+    "PT_NUM": "RB-0129",
+    "MON_TYPE": "Brass disk in conc",
+    "CORNER": "Centerline intersection",
+    "DESCR": "Cedar St and 10th Ave",
+    "RECORD": "Tract 3023",
+    "LAST_VISIT": "2015-06-11"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -120.9656359,
+     37.5439039
+    ]
+   },
+   "properties": {
+    "PT_NUM": "RB-0130",
+    "MON_TYPE": "6in conc mon",
+    "CORNER": "Centerline intersection",
+    "DESCR": "Dogwood St and 1st Ave",
+    "RECORD": "Tract 3021",
+    "LAST_VISIT": "1997-03-19"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -120.9655862,
+     37.5457155
+    ]
+   },
+   "properties": {
+    "PT_NUM": "RB-0131",
+    "MON_TYPE": "Brass disk in conc",
+    "CORNER": "Centerline intersection",
+    "DESCR": "Dogwood St and 2nd Ave",
+    "RECORD": "Tract 3022",
+    "LAST_VISIT": "2016-04-11"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -120.9655366,
+     37.5475218
+    ]
+   },
+   "properties": {
+    "PT_NUM": "RB-0132",
+    "MON_TYPE": "6in conc mon",
+    "CORNER": "Centerline intersection",
+    "DESCR": "Dogwood St and 3rd Ave",
+    "RECORD": "Tract 3023",
+    "LAST_VISIT": "1998-01-18"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -120.9654804,
+     37.549334
+    ]
+   },
+   "properties": {
+    "PT_NUM": "RB-0133",
+    "MON_TYPE": "6in conc mon",
+    "CORNER": "Centerline intersection",
+    "DESCR": "Dogwood St and 4th Ave",
+    "RECORD": "Tract 3024",
+    "LAST_VISIT": "1999-08-10"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -120.9654455,
+     37.5511534
+    ]
+   },
+   "properties": {
+    "PT_NUM": "RB-0134",
+    "MON_TYPE": "6in conc mon",
+    "CORNER": "Centerline intersection",
+    "DESCR": "Dogwood St and 5th Ave",
+    "RECORD": "Tract 3025",
+    "LAST_VISIT": "1995-03-12"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -120.9653915,
+     37.5529639
+    ]
+   },
+   "properties": {
+    "PT_NUM": "RB-0135",
+    "MON_TYPE": "Brass disk in conc",
+    "CORNER": "Centerline intersection",
+    "DESCR": "Dogwood St and Riverbend Blvd",
+    "RECORD": "Tract 3026",
+    "LAST_VISIT": "1992-07-14"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -120.965346,
+     37.5547725
+    ]
+   },
+   "properties": {
+    "PT_NUM": "RB-0136",
+    "MON_TYPE": "Brass disk in conc",
+    "CORNER": "Centerline intersection",
+    "DESCR": "Dogwood St and 7th Ave",
+    "RECORD": "Tract 3027",
+    "LAST_VISIT": "2018-07-14"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -120.9652915,
+     37.5565867
+    ]
+   },
+   "properties": {
+    "PT_NUM": "RB-0137",
+    "MON_TYPE": "Brass disk in conc",
+    "CORNER": "Centerline intersection",
+    "DESCR": "Dogwood St and 8th Ave",
+    "RECORD": "Tract 3028",
+    "LAST_VISIT": "2015-02-18"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -120.9652361,
+     37.5584055
+    ]
+   },
+   "properties": {
+    "PT_NUM": "RB-0138",
+    "MON_TYPE": "3in brass disk in well",
+    "CORNER": "Centerline intersection",
+    "DESCR": "Dogwood St and 9th Ave",
+    "RECORD": "Tract 3029",
+    "LAST_VISIT": "2000-04-10"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -120.9651839,
+     37.5602188
+    ]
+   },
+   "properties": {
+    "PT_NUM": "RB-0139",
+    "MON_TYPE": "6in conc mon",
+    "CORNER": "Centerline intersection",
+    "DESCR": "Dogwood St and 10th Ave",
+    "RECORD": "Tract 3030",
+    "LAST_VISIT": "2008-07-18"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -120.9633547,
+     37.5438701
+    ]
+   },
+   "properties": {
+    "PT_NUM": "RB-0140",
+    "MON_TYPE": "6in conc mon",
+    "CORNER": "Centerline intersection",
+    "DESCR": "Elm St and 1st Ave",
+    "RECORD": "Tract 3028",
+    "LAST_VISIT": "1998-01-15"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -120.9633044,
+     37.545675
+    ]
+   },
+   "properties": {
+    "PT_NUM": "RB-0141",
+    "MON_TYPE": "6in conc mon",
+    "CORNER": "Centerline intersection",
+    "DESCR": "Elm St and 2nd Ave",
+    "RECORD": "Tract 3029",
+    "LAST_VISIT": "2023-09-13"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -120.9632684,
+     37.5474926
+    ]
+   },
+   "properties": {
+    "PT_NUM": "RB-0142",
+    "MON_TYPE": "6in conc mon",
+    "CORNER": "Centerline intersection",
+    "DESCR": "Elm St and 3rd Ave",
+    "RECORD": "Tract 3030",
+    "LAST_VISIT": "2023-04-19"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -120.9632159,
+     37.5492982
+    ]
+   },
+   "properties": {
+    "PT_NUM": "RB-0143",
+    "MON_TYPE": "6in conc mon",
+    "CORNER": "Centerline intersection",
+    "DESCR": "Elm St and 4th Ave",
+    "RECORD": "Tract 3031",
+    "LAST_VISIT": "1995-02-14"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -120.9631701,
+     37.5511128
+    ]
+   },
+   "properties": {
+    "PT_NUM": "RB-0144",
+    "MON_TYPE": "3in brass disk in well",
+    "CORNER": "Centerline intersection",
+    "DESCR": "Elm St and 5th Ave",
+    "RECORD": "Tract 3032",
+    "LAST_VISIT": "1990-06-12"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -120.9631109,
+     37.5529199
+    ]
+   },
+   "properties": {
+    "PT_NUM": "RB-0145",
+    "MON_TYPE": "Brass disk in conc",
+    "CORNER": "Centerline intersection",
+    "DESCR": "Elm St and Riverbend Blvd",
+    "RECORD": "Tract 3033",
+    "LAST_VISIT": "2004-02-14"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -120.9630563,
+     37.5547328
+    ]
+   },
+   "properties": {
+    "PT_NUM": "RB-0146",
+    "MON_TYPE": "Brass disk in conc",
+    "CORNER": "Centerline intersection",
+    "DESCR": "Elm St and 7th Ave",
+    "RECORD": "Tract 3034",
+    "LAST_VISIT": "1991-01-16"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -120.9630078,
+     37.5565557
+    ]
+   },
+   "properties": {
+    "PT_NUM": "RB-0147",
+    "MON_TYPE": "Brass disk in conc",
+    "CORNER": "Centerline intersection",
+    "DESCR": "Elm St and 8th Ave",
+    "RECORD": "Tract 3035",
+    "LAST_VISIT": "2013-01-10"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -120.9629729,
+     37.5583553
+    ]
+   },
+   "properties": {
+    "PT_NUM": "RB-0148",
+    "MON_TYPE": "3in brass disk in well",
+    "CORNER": "Centerline intersection",
+    "DESCR": "Elm St and 9th Ave",
+    "RECORD": "Tract 3036",
+    "LAST_VISIT": "1993-09-19"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -120.9629069,
+     37.5601792
+    ]
+   },
+   "properties": {
+    "PT_NUM": "RB-0149",
+    "MON_TYPE": "Brass disk in conc",
+    "CORNER": "Centerline intersection",
+    "DESCR": "Elm St and 10th Ave",
+    "RECORD": "Tract 3037",
+    "LAST_VISIT": "2016-01-16"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -120.9610876,
+     37.5438218
+    ]
+   },
+   "properties": {
+    "PT_NUM": "RB-0150",
+    "MON_TYPE": "Brass disk in conc",
+    "CORNER": "Centerline intersection",
+    "DESCR": "Fir St and 1st Ave",
+    "RECORD": "Tract 3035",
+    "LAST_VISIT": "2014-02-15"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -120.9610282,
+     37.5456405
+    ]
+   },
+   "properties": {
+    "PT_NUM": "RB-0151",
+    "MON_TYPE": "Brass disk in conc",
+    "CORNER": "Centerline intersection",
+    "DESCR": "Fir St and 2nd Ave",
+    "RECORD": "Tract 3036",
+    "LAST_VISIT": "2011-05-15"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -120.9609934,
+     37.5474533
+    ]
+   },
+   "properties": {
+    "PT_NUM": "RB-0152",
+    "MON_TYPE": "3in brass disk in well",
+    "CORNER": "Centerline intersection",
+    "DESCR": "Fir St and 3rd Ave",
+    "RECORD": "Tract 3037",
+    "LAST_VISIT": "2005-06-14"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -120.9609318,
+     37.549266
+    ]
+   },
+   "properties": {
+    "PT_NUM": "RB-0153",
+    "MON_TYPE": "3in brass disk in well",
+    "CORNER": "Centerline intersection",
+    "DESCR": "Fir St and 4th Ave",
+    "RECORD": "Tract 3038",
+    "LAST_VISIT": "2006-07-15"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -120.9608853,
+     37.5510673
+    ]
+   },
+   "properties": {
+    "PT_NUM": "RB-0154",
+    "MON_TYPE": "Brass disk in conc",
+    "CORNER": "Centerline intersection",
+    "DESCR": "Fir St and 5th Ave",
+    "RECORD": "Tract 3039",
+    "LAST_VISIT": "1999-09-10"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -120.9608334,
+     37.5528807
+    ]
+   },
+   "properties": {
+    "PT_NUM": "RB-0155",
+    "MON_TYPE": "6in conc mon",
+    "CORNER": "Centerline intersection",
+    "DESCR": "Fir St and Riverbend Blvd",
+    "RECORD": "Tract 3040",
+    "LAST_VISIT": "1994-02-10"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -120.9607947,
+     37.5546965
+    ]
+   },
+   "properties": {
+    "PT_NUM": "RB-0156",
+    "MON_TYPE": "6in conc mon",
+    "CORNER": "Centerline intersection",
+    "DESCR": "Fir St and 7th Ave",
+    "RECORD": "Tract 3041",
+    "LAST_VISIT": "2006-01-16"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -120.9607371,
+     37.5565085
+    ]
+   },
+   "properties": {
+    "PT_NUM": "RB-0157",
+    "MON_TYPE": "Brass disk in conc",
+    "CORNER": "Centerline intersection",
+    "DESCR": "Fir St and 8th Ave",
+    "RECORD": "Tract 3042",
+    "LAST_VISIT": "2011-04-16"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -120.960686,
+     37.5583267
+    ]
+   },
+   "properties": {
+    "PT_NUM": "RB-0158",
+    "MON_TYPE": "3in brass disk in well",
+    "CORNER": "Centerline intersection",
+    "DESCR": "Fir St and 9th Ave",
+    "RECORD": "Tract 3043",
+    "LAST_VISIT": "2021-01-18"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -120.9606364,
+     37.5601333
+    ]
+   },
+   "properties": {
+    "PT_NUM": "RB-0159",
+    "MON_TYPE": "Brass disk in conc",
+    "CORNER": "Centerline intersection",
+    "DESCR": "Fir St and 10th Ave",
+    "RECORD": "Tract 3044",
+    "LAST_VISIT": "1996-04-10"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -120.9588172,
+     37.5437872
+    ]
+   },
+   "properties": {
+    "PT_NUM": "RB-0160",
+    "MON_TYPE": "Brass disk in conc",
+    "CORNER": "Centerline intersection",
+    "DESCR": "Grove St and 1st Ave",
+    "RECORD": "Tract 3042",
+    "LAST_VISIT": "2003-06-12"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -120.9587508,
+     37.5455998
+    ]
+   },
+   "properties": {
+    "PT_NUM": "RB-0161",
+    "MON_TYPE": "3in brass disk in well",
+    "CORNER": "Centerline intersection",
+    "DESCR": "Grove St and 2nd Ave",
+    "RECORD": "Tract 3043",
+    "LAST_VISIT": "2022-01-18"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -120.9587037,
+     37.5474083
+    ]
+   },
+   "properties": {
+    "PT_NUM": "RB-0162",
+    "MON_TYPE": "6in conc mon",
+    "CORNER": "Centerline intersection",
+    "DESCR": "Grove St and 3rd Ave",
+    "RECORD": "Tract 3044",
+    "LAST_VISIT": "2007-01-10"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -120.9586578,
+     37.5492191
+    ]
+   },
+   "properties": {
+    "PT_NUM": "RB-0163",
+    "MON_TYPE": "3in brass disk in well",
+    "CORNER": "Centerline intersection",
+    "DESCR": "Grove St and 4th Ave",
+    "RECORD": "Tract 3045",
+    "LAST_VISIT": "2001-09-12"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -120.9586027,
+     37.5510407
+    ]
+   },
+   "properties": {
+    "PT_NUM": "RB-0164",
+    "MON_TYPE": "Brass disk in conc",
+    "CORNER": "Centerline intersection",
+    "DESCR": "Grove St and 5th Ave",
+    "RECORD": "Tract 3046",
+    "LAST_VISIT": "2010-04-18"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -120.9585552,
+     37.5528447
+    ]
+   },
+   "properties": {
+    "PT_NUM": "RB-0165",
+    "MON_TYPE": "3in brass disk in well",
+    "CORNER": "Centerline intersection",
+    "DESCR": "Grove St and Riverbend Blvd",
+    "RECORD": "Tract 3047",
+    "LAST_VISIT": "2010-06-17"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -120.9585092,
+     37.5546598
+    ]
+   },
+   "properties": {
+    "PT_NUM": "RB-0166",
+    "MON_TYPE": "Brass disk in conc",
+    "CORNER": "Centerline intersection",
+    "DESCR": "Grove St and 7th Ave",
+    "RECORD": "Tract 3048",
+    "LAST_VISIT": "2006-04-12"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -120.9584601,
+     37.5564662
+    ]
+   },
+   "properties": {
+    "PT_NUM": "RB-0167",
+    "MON_TYPE": "3in brass disk in well",
+    "CORNER": "Centerline intersection",
+    "DESCR": "Grove St and 8th Ave",
+    "RECORD": "Tract 3049",
+    "LAST_VISIT": "2009-09-16"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -120.9584074,
+     37.5582853
+    ]
+   },
+   "properties": {
+    "PT_NUM": "RB-0168",
+    "MON_TYPE": "3in brass disk in well",
+    "CORNER": "Centerline intersection",
+    "DESCR": "Grove St and 9th Ave",
+    "RECORD": "Tract 3050",
+    "LAST_VISIT": "2006-06-18"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -120.9583593,
+     37.5600902
+    ]
+   },
+   "properties": {
+    "PT_NUM": "RB-0169",
+    "MON_TYPE": "6in conc mon",
+    "CORNER": "Centerline intersection",
+    "DESCR": "Grove St and 10th Ave",
+    "RECORD": "Tract 3051",
+    "LAST_VISIT": "1993-01-18"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -120.9565376,
+     37.5437523
+    ]
+   },
+   "properties": {
+    "PT_NUM": "RB-0170",
+    "MON_TYPE": "6in conc mon",
+    "CORNER": "Centerline intersection",
+    "DESCR": "Hazel St and 1st Ave",
+    "RECORD": "Tract 3049",
+    "LAST_VISIT": "2006-01-16"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -120.9564851,
+     37.545566
+    ]
+   },
+   "properties": {
+    "PT_NUM": "RB-0171",
+    "MON_TYPE": "6in conc mon",
+    "CORNER": "Centerline intersection",
+    "DESCR": "Hazel St and 2nd Ave",
+    "RECORD": "Tract 3050",
+    "LAST_VISIT": "1997-09-11"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -120.956441,
+     37.5473748
+    ]
+   },
+   "properties": {
+    "PT_NUM": "RB-0172",
+    "MON_TYPE": "Brass disk in conc",
+    "CORNER": "Centerline intersection",
+    "DESCR": "Hazel St and 3rd Ave",
+    "RECORD": "Tract 3051",
+    "LAST_VISIT": "2022-05-14"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -120.9563924,
+     37.5491849
+    ]
+   },
+   "properties": {
+    "PT_NUM": "RB-0173",
+    "MON_TYPE": "3in brass disk in well",
+    "CORNER": "Centerline intersection",
+    "DESCR": "Hazel St and 4th Ave",
+    "RECORD": "Tract 3052",
+    "LAST_VISIT": "1997-05-14"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -120.9563339,
+     37.5509935
+    ]
+   },
+   "properties": {
+    "PT_NUM": "RB-0174",
+    "MON_TYPE": "Brass disk in conc",
+    "CORNER": "Centerline intersection",
+    "DESCR": "Hazel St and 5th Ave",
+    "RECORD": "Tract 3053",
+    "LAST_VISIT": "1999-01-19"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -120.9562822,
+     37.552814
+    ]
+   },
+   "properties": {
+    "PT_NUM": "RB-0175",
+    "MON_TYPE": "Brass disk in conc",
+    "CORNER": "Centerline intersection",
+    "DESCR": "Hazel St and Riverbend Blvd",
+    "RECORD": "Tract 3054",
+    "LAST_VISIT": "2021-03-18"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -120.9562442,
+     37.5546172
+    ]
+   },
+   "properties": {
+    "PT_NUM": "RB-0176",
+    "MON_TYPE": "3in brass disk in well",
+    "CORNER": "Centerline intersection",
+    "DESCR": "Hazel St and 7th Ave",
+    "RECORD": "Tract 3055",
+    "LAST_VISIT": "1997-01-11"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -120.9561856,
+     37.5564374
+    ]
+   },
+   "properties": {
+    "PT_NUM": "RB-0177",
+    "MON_TYPE": "6in conc mon",
+    "CORNER": "Centerline intersection",
+    "DESCR": "Hazel St and 8th Ave",
+    "RECORD": "Tract 3056",
+    "LAST_VISIT": "1987-06-11"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -120.9561391,
+     37.5582399
+    ]
+   },
+   "properties": {
+    "PT_NUM": "RB-0178",
+    "MON_TYPE": "3in brass disk in well",
+    "CORNER": "Centerline intersection",
+    "DESCR": "Hazel St and 9th Ave",
+    "RECORD": "Tract 3057",
+    "LAST_VISIT": "2002-03-11"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -120.9560782,
+     37.5600557
+    ]
+   },
+   "properties": {
+    "PT_NUM": "RB-0179",
+    "MON_TYPE": "6in conc mon",
+    "CORNER": "Centerline intersection",
+    "DESCR": "Hazel St and 10th Ave",
+    "RECORD": "Tract 3058",
+    "LAST_VISIT": "1991-07-14"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -120.9542546,
+     37.5437098
+    ]
+   },
+   "properties": {
+    "PT_NUM": "RB-0180",
+    "MON_TYPE": "Brass disk in conc",
+    "CORNER": "Centerline intersection",
+    "DESCR": "Ivy St and 1st Ave",
+    "RECORD": "Tract 3056",
+    "LAST_VISIT": "2017-08-11"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -120.9542063,
+     37.5455161
+    ]
+   },
+   "properties": {
+    "PT_NUM": "RB-0181",
+    "MON_TYPE": "Brass disk in conc",
+    "CORNER": "Centerline intersection",
+    "DESCR": "Ivy St and 2nd Ave",
+    "RECORD": "Tract 3057",
+    "LAST_VISIT": "2016-06-11"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -120.9541653,
+     37.5473389
+    ]
+   },
+   "properties": {
+    "PT_NUM": "RB-0182",
+    "MON_TYPE": "Brass disk in conc",
+    "CORNER": "Centerline intersection",
+    "DESCR": "Ivy St and 3rd Ave",
+    "RECORD": "Tract 3058",
+    "LAST_VISIT": "2006-05-13"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -120.9541142,
+     37.5491431
+    ]
+   },
+   "properties": {
+    "PT_NUM": "RB-0183",
+    "MON_TYPE": "6in conc mon",
+    "CORNER": "Centerline intersection",
+    "DESCR": "Ivy St and 4th Ave",
+    "RECORD": "Tract 3059",
+    "LAST_VISIT": "2008-06-17"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -120.9540605,
+     37.5509515
+    ]
+   },
+   "properties": {
+    "PT_NUM": "RB-0184",
+    "MON_TYPE": "Brass disk in conc",
+    "CORNER": "Centerline intersection",
+    "DESCR": "Ivy St and 5th Ave",
+    "RECORD": "Tract 3060",
+    "LAST_VISIT": "2001-06-15"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -120.9540105,
+     37.5527727
+    ]
+   },
+   "properties": {
+    "PT_NUM": "RB-0185",
+    "MON_TYPE": "Brass disk in conc",
+    "CORNER": "Centerline intersection",
+    "DESCR": "Ivy St and Riverbend Blvd",
+    "RECORD": "Tract 3061",
+    "LAST_VISIT": "2000-03-17"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -120.953955,
+     37.5545825
+    ]
+   },
+   "properties": {
+    "PT_NUM": "RB-0186",
+    "MON_TYPE": "3in brass disk in well",
+    "CORNER": "Centerline intersection",
+    "DESCR": "Ivy St and 7th Ave",
+    "RECORD": "Tract 3062",
+    "LAST_VISIT": "2014-05-15"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -120.9539038,
+     37.5563897
+    ]
+   },
+   "properties": {
+    "PT_NUM": "RB-0187",
+    "MON_TYPE": "Brass disk in conc",
+    "CORNER": "Centerline intersection",
+    "DESCR": "Ivy St and 8th Ave",
+    "RECORD": "Tract 3063",
+    "LAST_VISIT": "2003-03-18"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -120.9538581,
+     37.5582006
+    ]
+   },
+   "properties": {
+    "PT_NUM": "RB-0188",
+    "MON_TYPE": "3in brass disk in well",
+    "CORNER": "Centerline intersection",
+    "DESCR": "Ivy St and 9th Ave",
+    "RECORD": "Tract 3064",
+    "LAST_VISIT": "2022-02-14"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -120.9538145,
+     37.5600161
+    ]
+   },
+   "properties": {
+    "PT_NUM": "RB-0189",
+    "MON_TYPE": "Brass disk in conc",
+    "CORNER": "Centerline intersection",
+    "DESCR": "Ivy St and 10th Ave",
+    "RECORD": "Tract 3065",
+    "LAST_VISIT": "2012-01-18"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -120.9519769,
+     37.5436707
+    ]
+   },
+   "properties": {
+    "PT_NUM": "RB-0190",
+    "MON_TYPE": "Brass disk in conc",
+    "CORNER": "Centerline intersection",
+    "DESCR": "Juniper St and 1st Ave",
+    "RECORD": "Tract 3063",
+    "LAST_VISIT": "1993-08-18"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -120.9519311,
+     37.5454792
+    ]
+   },
+   "properties": {
+    "PT_NUM": "RB-0191",
+    "MON_TYPE": "6in conc mon",
+    "CORNER": "Centerline intersection",
+    "DESCR": "Juniper St and 2nd Ave",
+    "RECORD": "Tract 3064",
+    "LAST_VISIT": "2008-01-16"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -120.9518779,
+     37.5472853
+    ]
+   },
+   "properties": {
+    "PT_NUM": "RB-0192",
+    "MON_TYPE": "6in conc mon",
+    "CORNER": "Centerline intersection",
+    "DESCR": "Juniper St and 3rd Ave",
+    "RECORD": "Tract 3065",
+    "LAST_VISIT": "2003-03-15"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -120.9518307,
+     37.5491061
+    ]
+   },
+   "properties": {
+    "PT_NUM": "RB-0193",
+    "MON_TYPE": "Brass disk in conc",
+    "CORNER": "Centerline intersection",
+    "DESCR": "Juniper St and 4th Ave",
+    "RECORD": "Tract 3066",
+    "LAST_VISIT": "2017-06-10"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -120.9517911,
+     37.5509127
+    ]
+   },
+   "properties": {
+    "PT_NUM": "RB-0194",
+    "MON_TYPE": "3in brass disk in well",
+    "CORNER": "Centerline intersection",
+    "DESCR": "Juniper St and 5th Ave",
+    "RECORD": "Tract 3067",
+    "LAST_VISIT": "2004-06-10"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -120.9517277,
+     37.5527329
+    ]
+   },
+   "properties": {
+    "PT_NUM": "RB-0195",
+    "MON_TYPE": "6in conc mon",
+    "CORNER": "Centerline intersection",
+    "DESCR": "Juniper St and Riverbend Blvd",
+    "RECORD": "Tract 3068",
+    "LAST_VISIT": "2004-06-11"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -120.9516824,
+     37.5545363
+    ]
+   },
+   "properties": {
+    "PT_NUM": "RB-0196",
+    "MON_TYPE": "3in brass disk in well",
+    "CORNER": "Centerline intersection",
+    "DESCR": "Juniper St and 7th Ave",
+    "RECORD": "Tract 3069",
+    "LAST_VISIT": "1993-03-15"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -120.9516249,
+     37.5563592
+    ]
+   },
+   "properties": {
+    "PT_NUM": "RB-0197",
+    "MON_TYPE": "3in brass disk in well",
+    "CORNER": "Centerline intersection",
+    "DESCR": "Juniper St and 8th Ave",
+    "RECORD": "Tract 3070",
+    "LAST_VISIT": "1997-05-11"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -120.9515827,
+     37.5581681
+    ]
+   },
+   "properties": {
+    "PT_NUM": "RB-0198",
+    "MON_TYPE": "6in conc mon",
+    "CORNER": "Centerline intersection",
+    "DESCR": "Juniper St and 9th Ave",
+    "RECORD": "Tract 3071",
+    "LAST_VISIT": "2022-03-11"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -120.9515428,
+     37.5599837
+    ]
+   },
+   "properties": {
+    "PT_NUM": "RB-0199",
+    "MON_TYPE": "3in brass disk in well",
+    "CORNER": "Centerline intersection",
+    "DESCR": "Juniper St and 10th Ave",
+    "RECORD": "Tract 3072",
+    "LAST_VISIT": "1998-09-18"
+   }
+  }
+ ]
+}

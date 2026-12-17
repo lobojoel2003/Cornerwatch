@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Upload corner record · {{ project.number }}{% endblock %}
+{% block page_class %}page--narrow{% endblock %}
+{% block content %}
+<div class="breadcrumb"><a href="{% url 'project-list' %}">Projects</a> / <a href="{{ project.get_absolute_url }}">{{ project.number }}</a> / Corner record</div>
+<div class="pagehead"><div><h1>Upload a corner record</h1><p>A post-construction record completes the monuments it covers. The project closes when every monument has one.</p></div></div>
+<section class="card"><div class="card__body">
+  <form method="post" enctype="multipart/form-data" class="form form--2">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    {% include "partials/field.html" with field=form.document span=True %}
+    {% include "partials/field.html" with field=form.phase %}
+    {% include "partials/field.html" with field=form.county_number %}
+    {% include "partials/field.html" with field=form.filed_on %}
+    {% include "partials/field.html" with field=form.surveyor_name %}
+    {% include "partials/field.html" with field=form.license_number %}
+    <div class="field span-2{% if form.perpetuations.errors %} has-error{% endif %}">
+      <span class="label">{{ form.perpetuations.label }}</span>
+      <div class="choices">{% for choice in form.perpetuations %}<label>{{ choice.tag }} <span class="mono">{{ choice.choice_label }}</span></label>{% endfor %}</div>
+      <span class="help">Monuments already referenced or reset are selected.</span>
+      {{ form.perpetuations.errors }}
+    </div>
+    {% include "partials/field.html" with field=form.notes span=True %}
+    <div class="btn-row span-2"><button class="btn btn--primary" type="submit">Upload record</button><a class="btn" href="{{ project.get_absolute_url }}">Cancel</a></div>
+  </form>
+</div></section>
+{% endblock %}

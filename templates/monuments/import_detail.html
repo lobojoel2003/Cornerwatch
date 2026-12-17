@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Import {{ batch.source_name }}{% endblock %}
+{% block content %}
+<div class="breadcrumb"><a href="{% url 'import' %}">Import</a> / {{ batch.source_name }}</div>
+<div class="pagehead"><div><div class="eyebrow">{{ batch.get_kind_display }} · {{ batch.get_source_format_display }}</div><h1>{{ batch.source_name }}</h1><p>{{ batch.started_at|date:"M j, Y H:i" }}{% if batch.imported_by %} by {{ batch.imported_by.get_full_name|default:batch.imported_by.username }}{% endif %}{% if batch.source_srid %} · EPSG:{{ batch.source_srid }}{% endif %}</p></div>
+  <div class="btn-row">{% if batch.kind == "projects" %}<a class="btn btn--primary" href="{% url 'map' %}">See projects on the map</a>{% elif batch.kind == "monuments" %}<a class="btn btn--primary" href="{% url 'monument-list' %}">Browse monuments</a>{% endif %}</div>
+</div>
+<section class="kpis" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+  <div class="kpi"><div class="kpi__value">{{ batch.total_rows }}</div><div class="kpi__label">Rows read</div></div>
+  <div class="kpi" style="--kpi:var(--c-ready)"><div class="kpi__value">{{ batch.created_count }}</div><div class="kpi__label">Created</div></div>
+  <div class="kpi" style="--kpi:var(--c-scheduled)"><div class="kpi__value">{{ batch.updated_count }}</div><div class="kpi__label">Updated</div></div>
+  <div class="kpi" style="--kpi:var(--c-critical)"><div class="kpi__value">{{ batch.skipped_count }}</div><div class="kpi__label">Skipped</div></div>
+</section>
+{% if batch.notes %}<p class="muted">{{ batch.notes }}</p>{% endif %}
+<div class="grid grid--halves">
+  <section class="card">
+    <div class="card__head"><h2>Problems</h2></div>
+    {% if batch.errors %}
+    <div class="table-wrap"><table class="table"><thead><tr><th>Row</th><th>Message</th></tr></thead>
+      <tbody>{% for e in batch.errors %}<tr><td class="num">{{ e.row|default:"–" }}</td><td>{{ e.message }}</td></tr>{% endfor %}</tbody></table></div>
+    {% else %}<div class="empty">Every row was imported.</div>{% endif %}
+  </section>
+  {% if projects %}
+  <section class="card">
+    <div class="card__head"><h2>Projects in this file</h2></div>
+    <ul class="list-plain">{% for p in projects %}<li><a class="cell-title" href="{{ p.get_absolute_url }}">{{ p.number }} {{ p.name }}</a><span class="pill pill--stage-{{ p.stage }}">{{ p.get_stage_display }}</span></li>{% endfor %}</ul>
+  </section>
+  {% elif monument_count %}
+  <section class="card"><div class="card__body"><p>{{ monument_count }} monument{{ monument_count|pluralize }} currently come from this file.</p></div></section>
+  {% endif %}
+</div>
+{% endblock %}

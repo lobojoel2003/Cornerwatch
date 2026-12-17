@@ -1,0 +1,31 @@
+{% autoescape off %}{% if is_reminder %}REMINDER: {% endif %}MONUMENT PERPETUATION REQUIRED
+{{ project.number }} {{ project.name }}
+{{ countdown }}{% if project.start_date %} ({{ project.start_date|date:"F j, Y" }}){% endif %}
+
+{% if request.recipient_name %}{{ request.recipient_name }},{% else %}Hello,{% endif %}
+
+The work zone for this project contains {{ targets|length }} survey monument{{ targets|length|pluralize }} that control property lines or street alignments. {{ statute }} requires that these monuments be located and referenced by a licensed land surveyor or civil engineer before the street is improved or resurfaced, that they be reset (or witness monuments set) afterwards, and that corner records be filed with the county surveyor.
+
+Please arrange for:
+  1. Pre-construction: tie out each monument to at least two reference marks that will survive construction, and file a corner record of the references.
+  2. Post-construction: reset each monument in the new surface (or set witness monuments) and file a corner record.
+  3. Upload the filed corner records to Cornerwatch. The project closes when every monument has its post-construction record.
+{% if note %}
+Note from {{ agency_name }}:
+{{ note }}
+{% endif %}
+Monuments in the work zone:
+{% for p in targets %}  - {{ p.monument.identifier }}  {{ p.monument.get_kind_display }}{% if p.monument.corner_type %}, {{ p.monument.corner_type }}{% endif %}
+      {{ p.monument.geom.y|floatformat:6 }}, {{ p.monument.geom.x|floatformat:6 }}{% if p.monument.description %}  {{ p.monument.description }}{% endif %}
+{% endfor %}
+A CSV of these monuments is attached.
+
+Project page:  {{ project_url }}
+Field packet:  {{ field_url }}
+
+Please acknowledge this request:
+{{ ack_url }}
+
+{{ agency_name }}
+Sent by Cornerwatch
+{% endautoescape %}

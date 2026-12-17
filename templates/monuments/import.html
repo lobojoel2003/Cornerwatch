@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}Import{% endblock %}
+{% block content %}
+<div class="pagehead"><div><div class="eyebrow">Data</div><h1>Import</h1><p>Load the monument layer, the year's paving list or map context. Re-importing updates records by identifier or project number.</p></div></div>
+<div class="grid grid--2">
+  <section class="card">
+    <div class="card__head"><h2>Upload a file</h2><span class="muted small">Shapefile (.zip), GeoJSON or CSV</span></div>
+    <div class="card__body">
+      <form method="post" enctype="multipart/form-data" class="form" id="import-form">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+        <div class="field radio-cards">{{ form.kind }}{{ form.kind.errors }}</div>
+        {% include "partials/field.html" with field=form.file %}
+        {% include "partials/field.html" with field=form.srid %}
+        <div data-kind="projects">{% include "partials/field.html" with field=form.fiscal_year %}</div>
+        <div data-kind="reference" class="form form--2">
+          {% include "partials/field.html" with field=form.layer_name %}
+          {% include "partials/field.html" with field=form.color %}
+        </div>
+        <div data-kind="monuments projects">{% include "partials/field.html" with field=form.mapping %}</div>
+        <div><button class="btn btn--primary" type="submit">Import and match</button></div>
+      </form>
+    </div>
+  </section>
+  <div>
+    <section class="card">
+      <div class="card__head"><h2>Recognised columns</h2></div>
+      <div class="card__body small">
+        <p><strong>Monuments</strong>: identifier (<code>PT_NUM</code>, <code>MON_ID</code>, <code>Point ID</code>…), type, corner type, description, record reference, condition, last visited, priority.</p>
+        <p><strong>Projects</strong>: number (<code>CIP_NO</code>, <code>Project No</code>…), name, treatment or work type, engineer and email, contractor, start and end date, fiscal year. Rows that share a number are merged into one work zone. Street centerlines are buffered by the configured half-width.</p>
+        <p><strong>Coordinates</strong>: shapefile <code>.prj</code>; GeoJSON is WGS 84; CSV can use <code>lon</code>/<code>lat</code>, projected <code>x</code>/<code>y</code> with an EPSG code, or a <code>wkt</code> column.</p>
+        <p class="muted">Sample files for every format are in the <code>samples/</code> folder of the repository.</p>
+      </div>
+    </section>
+    <section class="card">
+      <div class="card__head"><h2>Reference layers</h2></div>
+      {% if layers %}
+      <ul class="list-plain">{% for layer in layers %}
+        <li><span><span class="sw" style="display:inline-block;width:12px;height:12px;border-radius:3px;background:{{ layer.color }};margin-right:6px;vertical-align:-1px"></span>{{ layer.name }}<span class="cell-sub">{{ layer.n }} feature{{ layer.n|pluralize }}{% if not layer.visible %} · hidden{% endif %}</span></span>
+          <span class="btn-row">
+            <form method="post" action="{% url 'layer-toggle' layer.pk %}">{% csrf_token %}<button class="btn btn--sm" type="submit">{% if layer.visible %}Hide{% else %}Show{% endif %}</button></form>
+            <form method="post" action="{% url 'layer-delete' layer.pk %}" onsubmit="return confirm('Delete the {{ layer.name|escapejs }} layer?')">{% csrf_token %}<button class="btn btn--sm btn--danger" type="submit">Delete</button></form>
+          </span></li>
+      {% endfor %}</ul>
+      {% else %}<div class="empty">No reference layers yet. Street centerlines make the map easy to read without a basemap.</div>{% endif %}
+    </section>
+  </div>
+</div>
+<section class="card" style="margin-top:18px">
+  <div class="card__head"><h2>Import history</h2></div>
+  <div class="table-wrap">
+    {% if batches %}
+    <table class="table">
+      <thead><tr><th>File</th><th>Type</th><th>When</th><th class="num">Rows</th><th class="num">Created</th><th class="num">Updated</th><th class="num">Skipped</th><th>By</th></tr></thead>
+      <tbody>{% for b in batches %}
+        <tr><td><a class="cell-title" href="{{ b.get_absolute_url }}">{{ b.source_name }}</a><span class="cell-sub">{{ b.get_source_format_display }}</span></td><td class="small">{{ b.get_kind_display }}</td><td class="small nowrap">{{ b.started_at|date:"M j, Y H:i" }}</td><td class="num">{{ b.total_rows }}</td><td class="num">{{ b.created_count }}</td><td class="num">{{ b.updated_count }}</td><td class="num">{% if b.skipped_count %}<span style="color:var(--c-critical)">{{ b.skipped_count }}</span>{% else %}0{% endif %}</td><td class="small">{{ b.imported_by.username|default:"–" }}</td></tr>
+      {% endfor %}</tbody>
+    </table>
+    {% else %}<div class="empty">Nothing imported yet.</div>{% endif %}
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>
+(function () {
+  var form = document.getElementById("import-form");
+  function sync() {
+    var kind = (form.querySelector("input[name=kind]:checked") || {}).value;
+    form.querySelectorAll("[data-kind]").forEach(function (node) {
+      node.style.display = node.getAttribute("data-kind").split(" ").indexOf(kind) === -1 ? "none" : "";
+    });
+  }
+  form.addEventListener("change", sync); sync();
+})();
+</script>
+{% endblock %}

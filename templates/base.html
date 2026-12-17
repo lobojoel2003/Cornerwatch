@@ -1,0 +1,66 @@
+{% load static cornerwatch %}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#16303d">
+  <title>{% block title %}Cornerwatch{% endblock %} · Cornerwatch</title>
+  <link rel="icon" href="{% static 'img/favicon.svg' %}" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="{% static 'img/icon-192.png' %}">
+  <link rel="manifest" href="{% url 'manifest' %}">
+  <link rel="stylesheet" href="{% static 'css/cornerwatch.css' %}">
+  {% block head %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}">
+  <a class="sr-only" href="#content">Skip to content</a>
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a class="brand" href="{% url 'dashboard' %}">
+        <img src="{% static 'img/logo.svg' %}" alt="" width="30" height="30">
+        <span>Cornerwatch<small>{{ agency_name }}</small></span>
+      </a>
+      {% if user.is_authenticated %}
+      <nav class="nav" aria-label="Main">
+        <a href="{% url 'dashboard' %}" {% nav_current '/' True %}>Dashboard</a>
+        <a href="{% url 'map' %}" {% nav_current '/map/' %}>Map</a>
+        <a href="{% url 'project-list' %}" {% nav_current '/projects/' %}>Projects</a>
+        <a href="{% url 'monument-list' %}" {% nav_current '/monuments/' %}>Monuments</a>
+        {% if perms.monuments.import_data %}<a href="{% url 'import' %}" {% nav_current '/import/' %}>Import</a>{% endif %}
+      </nav>
+      <div class="userbox">
+        <span class="netstatus" role="status">Offline</span>
+        <span class="avatar" aria-hidden="true">{{ user|initials }}</span>
+        <span class="small">{{ user.get_full_name|default:user.get_username }}</span>
+        <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button type="submit">Sign out</button></form>
+      </div>
+      {% endif %}
+    </div>
+  </header>
+  <main id="content">
+    {% block main %}
+    <div class="page {% block page_class %}{% endblock %}">
+      {% include "partials/messages.html" %}
+      {% block content %}{% endblock %}
+    </div>
+    {% endblock %}
+  </main>
+  {% block footer %}
+  <footer class="footer">
+    <div class="footer__inner">
+      <span>Cornerwatch {{ build.label }} · AGPL-3.0</span>
+      <span><a href="{% url 'version' %}">Build info</a> · <a href="https://github.com/lobojoel2003/Cornerwatch">Source</a></span>
+    </div>
+  </footer>
+  {% endblock %}
+  <script>
+    (function () {
+      function sync() { document.body.classList.toggle("is-offline", !navigator.onLine); }
+      window.addEventListener("online", sync); window.addEventListener("offline", sync); sync();
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", function () { navigator.serviceWorker.register("{% url 'service-worker' %}").catch(function () {}); });
+      }
+    })();
+  </script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

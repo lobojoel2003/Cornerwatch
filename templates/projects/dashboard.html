@@ -1,0 +1,135 @@
+{% extends "base.html" %}{% load cornerwatch humanize %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="pagehead">
+  <div>
+    <div class="eyebrow">{{ today|date:"l, F j, Y" }}</div>
+    <h1>Monument watch</h1>
+    <p>Every monument inside an upcoming work zone, followed until its corner record is filed.</p>
+  </div>
+  <div class="btn-row">
+    <a class="btn" href="{% url 'map' %}">Open map</a>
+    {% if perms.monuments.import_data %}<a class="btn btn--primary" href="{% url 'import' %}">Import data</a>{% endif %}
+  </div>
+</div>
+
+<section class="kpis" aria-label="Key figures">
+  <a class="kpi" href="{% url 'monument-list' %}" style="--kpi: var(--brass-d)">
+    <div class="kpi__value">{{ kpis.monuments|intcomma }}</div>
+    <div class="kpi__label">Monuments tracked</div>
+  </a>
+  <a class="kpi" href="{% url 'project-list' %}" style="--kpi: var(--c-scheduled)">
+    <div class="kpi__value">{{ kpis.open_projects }}</div>
+    <div class="kpi__label">Open projects with monuments</div>
+  </a>
+  <a class="kpi" href="{% url 'monument-list' %}?at_risk=1" style="--kpi: var(--c-critical)">
+    <div class="kpi__value">{{ kpis.at_risk }}</div>
+    <div class="kpi__label">At risk in {{ warning_days }} days</div>
+    <div class="kpi__hint">not yet referenced</div>
+  </a>
+  <a class="kpi" href="{% url 'project-list' %}?stage=requested" style="--kpi: var(--c-overdue)">
+    <div class="kpi__value">{{ kpis.overdue }}</div>
+    <div class="kpi__label">Overdue projects</div>
+    <div class="kpi__hint">started without references</div>
+  </a>
+  <a class="kpi" href="{% url 'project-list' %}?stage=post" style="--kpi: var(--c-construction)">
+    <div class="kpi__value">{{ kpis.awaiting_records }}</div>
+    <div class="kpi__label">Awaiting reset &amp; records</div>
+  </a>
+  <div class="kpi" style="--kpi: var(--c-ready)">
+    <div class="kpi__value">{{ kpis.filed_this_year }}</div>
+    <div class="kpi__label">Records filed {{ today|date:"Y" }}</div>
+  </div>
+</section>
+
+<div class="grid grid--2">
+  <div>
+    <section class="card">
+      <div class="card__head"><h2>Upcoming construction</h2><a class="small" href="{% url 'project-list' %}">All projects</a></div>
+      <div class="card__body card__body--flush table-wrap">
+        {% if upcoming %}
+        <table class="table">
+          <thead><tr><th>Starts</th><th>Project</th><th>Monuments</th><th>Stage</th></tr></thead>
+          <tbody>
+          {% for p in upcoming %}
+            <tr>
+              <td>{% countdown p %}</td>
+              <td><a class="cell-title" href="{{ p.get_absolute_url }}">{{ p.name }}</a><span class="cell-sub">{{ p.number }} · {{ p.get_kind_display }}{% if p.start_date %} · {{ p.start_date|date:"M j" }}{% endif %}</span></td>
+              <td style="min-width:150px">{% progress p.n_filed p.n_referenced p.n_total p.n_waiting %}</td>
+              <td><span class="pill pill--stage-{{ p.stage }}">{{ p.get_stage_display }}</span></td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+        {% else %}
+        <div class="empty">No open projects with monuments. Import this year's paving list to get started.</div>
+        {% endif %}
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card__head"><h2>Pipeline</h2><span class="muted small">open projects by stage</span></div>
+      <div class="card__body bars">
+        {% for row in pipeline %}
+        <div class="bar">
+          <a href="{% url 'project-list' %}?stage={{ row.stage }}">{{ row.label }}</a>
+          <div class="bar__track"><div class="bar__fill pill--stage-{{ row.stage }}" style="width: {{ row.count|pct:pipeline_max }}%; background: var(--pill)"></div></div>
+          <div class="bar__n">{{ row.count }}</div>
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+  </div>
+
+  <div>
+    {% if overdue_projects %}
+    <section class="card">
+      <div class="card__head"><h2>Overdue</h2><span class="pill pill--overdue">{{ overdue_projects|length }}</span></div>
+      <ul class="list-plain">
+        {% for p in overdue_projects %}
+        <li><span><a class="cell-title" href="{{ p.get_absolute_url }}">{{ p.name }}</a><span class="cell-sub">{{ p.countdown_label }} · {{ p.n_waiting }} not referenced</span></span>{% countdown p %}</li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+
+    <section class="card">
+      <div class="card__head"><h2>Needs a perpetuation request</h2></div>
+      {% if needs_request %}
+      <ul class="list-plain">
+        {% for p in needs_request %}
+        <li>
+          <span><a class="cell-title" href="{{ p.get_absolute_url }}">{{ p.name }}</a><span class="cell-sub">{{ p.n_total }} monument{{ p.n_total|pluralize }} · {{ p.countdown_label }}</span></span>
+          {% if perms.projects.send_request %}<a class="btn btn--sm" href="{% url 'project-request' p.pk %}">Send request</a>{% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+      {% else %}<div class="empty">Every project with monuments has been sent a request.</div>{% endif %}
+    </section>
+
+    {% if ready_to_close %}
+    <section class="card">
+      <div class="card__head"><h2>Ready to close</h2></div>
+      <ul class="list-plain">
+        {% for p in ready_to_close %}
+        <li><span><a class="cell-title" href="{{ p.get_absolute_url }}">{{ p.name }}</a><span class="cell-sub">all {{ p.n_total }} corner record{{ p.n_total|pluralize }} filed</span></span><span class="pill pill--ready">Ready</span></li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+
+    <section class="card">
+      <div class="card__head"><h2>Recent activity</h2></div>
+      <div class="card__body">
+        {% if events %}
+        <ul class="timeline">
+          {% for e in events %}
+          <li class="ev-{{ e.kind }}">{% if e.project %}<a href="{{ e.project.get_absolute_url }}">{{ e.project.number }}</a> · {% endif %}{{ e.message }}<time datetime="{{ e.created_at|date:'c' }}">{{ e.created_at|naturaltime }}{% if e.actor %} · {{ e.actor.get_full_name|default:e.actor.username }}{% endif %}</time></li>
+          {% endfor %}
+        </ul>
+        {% else %}<div class="empty">Nothing yet.</div>{% endif %}
+      </div>
+    </section>
+  </div>
+</div>
+{% endblock %}

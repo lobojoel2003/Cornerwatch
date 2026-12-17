@@ -1,0 +1,1227 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -120.96336,
+      37.5438651
+     ],
+     [
+      -120.9633107,
+      37.5456772
+     ]
+    ]
+   },
+   "properties": {
+    "CIP_NO": "CIP 26-101",
+    "PROJECT": "Elm St Overlay, 1st Ave to 6th Ave",
+    "TREATMENT": "Paving and resurfacing",
+    "SEGMENT": "Segment 1 of 5",
+    "FY": "FY 2026-27",
+    "ENGINEER": "Dana Whitfield, PE",
+    "ENG_EMAIL": "dana.whitfield@riverbend.example",
+    "START_DATE": "2027-02-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -120.9633107,
+      37.5456772
+     ],
+     [
+      -120.9632614,
+      37.5474894
+     ]
+    ]
+   },
+   "properties": {
+    "CIP_NO": "CIP 26-101",
+    "PROJECT": "Elm St Overlay, 1st Ave to 6th Ave",
+    "TREATMENT": "Paving and resurfacing",
+    "SEGMENT": "Segment 2 of 5",
+    "FY": "FY 2026-27",
+    "ENGINEER": "Dana Whitfield, PE",
+    "ENG_EMAIL": "dana.whitfield@riverbend.example",
+    "START_DATE": "2027-02-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -120.9632614,
+      37.5474894
+     ],
+     [
+      -120.963212,
+      37.5493015
+     ]
+    ]
+   },
+   "properties": {
+    "CIP_NO": "CIP 26-101",
+    "PROJECT": "Elm St Overlay, 1st Ave to 6th Ave",
+    "TREATMENT": "Paving and resurfacing",
+    "SEGMENT": "Segment 3 of 5",
+    "FY": "FY 2026-27",
+    "ENGINEER": "Dana Whitfield, PE",
+    "ENG_EMAIL": "dana.whitfield@riverbend.example",
+    "START_DATE": "2027-02-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -120.963212,
+      37.5493015
+     ],
+     [
+      -120.9631627,
+      37.5511136
+     ]
+    ]
+   },
+   "properties": {
+    "CIP_NO": "CIP 26-101",
+    "PROJECT": "Elm St Overlay, 1st Ave to 6th Ave",
+    "TREATMENT": "Paving and resurfacing",
+    "SEGMENT": "Segment 4 of 5",
+    "FY": "FY 2026-27",
+    "ENGINEER": "Dana Whitfield, PE",
+    "ENG_EMAIL": "dana.whitfield@riverbend.example",
+    "START_DATE": "2027-02-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -120.9631627,
+      37.5511136
+     ],
+     [
+      -120.9631134,
+      37.5529257
+     ]
+    ]
+   },
+   "properties": {
+    "CIP_NO": "CIP 26-101",
+    "PROJECT": "Elm St Overlay, 1st Ave to 6th Ave",
+    "TREATMENT": "Paving and resurfacing",
+    "SEGMENT": "Segment 5 of 5",
+    "FY": "FY 2026-27",
+    "ENGINEER": "Dana Whitfield, PE",
+    "ENG_EMAIL": "dana.whitfield@riverbend.example",
+    "START_DATE": "2027-02-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -120.9699417,
+      37.5530433
+     ],
+     [
+      -120.9676656,
+      37.5530042
+     ]
+    ]
+   },
+   "properties": {
+    "CIP_NO": "CIP 26-102",
+    "PROJECT": "Riverbend Blvd Rehabilitation",
+    "TREATMENT": "Street reconstruction",
+    "SEGMENT": "Segment 1 of 7",
+    "FY": "FY 2026-27",
+    "ENGINEER": "Marcus Ochoa, PE",
+    "ENG_EMAIL": "marcus.ochoa@riverbend.example",
+    "START_DATE": "2027-02-20"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -120.9676656,
+      37.5530042
+     ],
+     [
+      -120.9653895,
+      37.552965
+     ]
+    ]
+   },
+   "properties": {
+    "CIP_NO": "CIP 26-102",
+    "PROJECT": "Riverbend Blvd Rehabilitation",
+    "TREATMENT": "Street reconstruction",
+    "SEGMENT": "Segment 2 of 7",
+    "FY": "FY 2026-27",
+    "ENGINEER": "Marcus Ochoa, PE",
+    "ENG_EMAIL": "marcus.ochoa@riverbend.example",
+    "START_DATE": "2027-02-20"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -120.9653895,
+      37.552965
+     ],
+     [
+      -120.9631134,
+      37.5529257
+     ]
+    ]
+   },
+   "properties": {
+    "CIP_NO": "CIP 26-102",
+    "PROJECT": "Riverbend Blvd Rehabilitation",
+    "TREATMENT": "Street reconstruction",
+    "SEGMENT": "Segment 3 of 7",
+    "FY": "FY 2026-27",
+    "ENGINEER": "Marcus Ochoa, PE",
+    "ENG_EMAIL": "marcus.ochoa@riverbend.example",
+    "START_DATE": "2027-02-20"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -120.9631134,
+      37.5529257
+     ],
+     [
+      -120.9608373,
+      37.5528864
+     ]
+    ]
+   },
+   "properties": {
+    "CIP_NO": "CIP 26-102",
+    "PROJECT": "Riverbend Blvd Rehabilitation",
+    "TREATMENT": "Street reconstruction",
+    "SEGMENT": "Segment 4 of 7",
+    "FY": "FY 2026-27",
+    "ENGINEER": "Marcus Ochoa, PE",
+    "ENG_EMAIL": "marcus.ochoa@riverbend.example",
+    "START_DATE": "2027-02-20"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -120.9608373,
+      37.5528864
+     ],
+     [
+      -120.9585612,
+      37.5528471
+     ]
+    ]
+   },
+   "properties": {
+    "CIP_NO": "CIP 26-102",
+    "PROJECT": "Riverbend Blvd Rehabilitation",
+    "TREATMENT": "Street reconstruction",
+    "SEGMENT": "Segment 5 of 7",
+    "FY": "FY 2026-27",
+    "ENGINEER": "Marcus Ochoa, PE",
+    "ENG_EMAIL": "marcus.ochoa@riverbend.example",
+    "START_DATE": "2027-02-20"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -120.9585612,
+      37.5528471
+     ],
+     [
+      -120.9562851,
+      37.5528077
+     ]
+    ]
+   },
+   "properties": {
+    "CIP_NO": "CIP 26-102",
+    "PROJECT": "Riverbend Blvd Rehabilitation",
+    "TREATMENT": "Street reconstruction",
+    "SEGMENT": "Segment 6 of 7",
+    "FY": "FY 2026-27",
+    "ENGINEER": "Marcus Ochoa, PE",
+    "ENG_EMAIL": "marcus.ochoa@riverbend.example",
+    "START_DATE": "2027-02-20"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -120.9562851,
+      37.5528077
+     ],
+     [
+      -120.954009,
+      37.5527682
+     ]
+    ]
+   },
+   "properties": {
+    "CIP_NO": "CIP 26-102",
+    "PROJECT": "Riverbend Blvd Rehabilitation",
+    "TREATMENT": "Street reconstruction",
+    "SEGMENT": "Segment 7 of 7",
+    "FY": "FY 2026-27",
+    "ENGINEER": "Marcus Ochoa, PE",
+    "ENG_EMAIL": "marcus.ochoa@riverbend.example",
+    "START_DATE": "2027-02-20"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -120.9723651,
+      37.5476461
+     ],
+     [
+      -120.9700892,
+      37.547607
+     ]
+    ]
+   },
+   "properties": {
+    "CIP_NO": "CIP 26-103",
+    "PROJECT": "3rd Ave Slurry Seal",
+    "TREATMENT": "Slurry or chip seal",
+    "SEGMENT": "Segment 1 of 6",
+    "FY": "FY 2026-27",
+    "ENGINEER": "Priya Natarajan, PE",
+    "ENG_EMAIL": "priya.natarajan@riverbend.example",
+    "START_DATE": "2027-03-11"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -120.9700892,
+      37.547607
+     ],
+     [
+      -120.9678132,
+      37.5475678
+     ]
+    ]
+   },
+   "properties": {
+    "CIP_NO": "CIP 26-103",
+    "PROJECT": "3rd Ave Slurry Seal",
+    "TREATMENT": "Slurry or chip seal",
+    "SEGMENT": "Segment 2 of 6",
+    "FY": "FY 2026-27",
+    "ENGINEER": "Priya Natarajan, PE",
+    "ENG_EMAIL": "priya.natarajan@riverbend.example",
+    "START_DATE": "2027-03-11"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -120.9678132,
+      37.5475678
+     ],
+     [
+      -120.9655373,
+      37.5475286
+     ]
+    ]
+   },
+   "properties": {
+    "CIP_NO": "CIP 26-103",
+    "PROJECT": "3rd Ave Slurry Seal",
+    "TREATMENT": "Slurry or chip seal",
+    "SEGMENT": "Segment 3 of 6",
+    "FY": "FY 2026-27",
+    "ENGINEER": "Priya Natarajan, PE",
+    "ENG_EMAIL": "priya.natarajan@riverbend.example",
+    "START_DATE": "2027-03-11"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -120.9655373,
+      37.5475286
+     ],
+     [
+      -120.9632614,
+      37.5474894
+     ]
+    ]
+   },
+   "properties": {
+    "CIP_NO": "CIP 26-103",
+    "PROJECT": "3rd Ave Slurry Seal",
+    "TREATMENT": "Slurry or chip seal",
+    "SEGMENT": "Segment 4 of 6",
+    "FY": "FY 2026-27",
+    "ENGINEER": "Priya Natarajan, PE",
+    "ENG_EMAIL": "priya.natarajan@riverbend.example",
+    "START_DATE": "2027-03-11"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -120.9632614,
+      37.5474894
+     ],
+     [
+      -120.9609854,
+      37.5474501
+     ]
+    ]
+   },
+   "properties": {
+    "CIP_NO": "CIP 26-103",
+    "PROJECT": "3rd Ave Slurry Seal",
+    "TREATMENT": "Slurry or chip seal",
+    "SEGMENT": "Segment 5 of 6",
+    "FY": "FY 2026-27",
+    "ENGINEER": "Priya Natarajan, PE",
+    "ENG_EMAIL": "priya.natarajan@riverbend.example",
+    "START_DATE": "2027-03-11"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -120.9609854,
+      37.5474501
+     ],
+     [
+      -120.9587095,
+      37.5474107
+     ]
+    ]
+   },
+   "properties": {
+    "CIP_NO": "CIP 26-103",
+    "PROJECT": "3rd Ave Slurry Seal",
+    "TREATMENT": "Slurry or chip seal",
+    "SEGMENT": "Segment 6 of 6",
+    "FY": "FY 2026-27",
+    "ENGINEER": "Priya Natarajan, PE",
+    "ENG_EMAIL": "priya.natarajan@riverbend.example",
+    "START_DATE": "2027-03-11"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -120.967764,
+      37.5493799
+     ],
+     [
+      -120.9677148,
+      37.5511921
+     ]
+    ]
+   },
+   "properties": {
+    "CIP_NO": "CIP 26-104",
+    "PROJECT": "Cedar St Water Main Replacement",
+    "TREATMENT": "Utility work",
+    "SEGMENT": "Segment 1 of 5",
+    "FY": "FY 2026-27",
+    "ENGINEER": "Dana Whitfield, PE",
+    "ENG_EMAIL": "dana.whitfield@riverbend.example",
+    "START_DATE": "2027-03-30"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -120.9677148,
+      37.5511921
+     ],
+     [
+      -120.9676656,
+      37.5530042
+     ]
+    ]
+   },
+   "properties": {
+    "CIP_NO": "CIP 26-104",
+    "PROJECT": "Cedar St Water Main Replacement",
+    "TREATMENT": "Utility work",
+    "SEGMENT": "Segment 2 of 5",
+    "FY": "FY 2026-27",
+    "ENGINEER": "Dana Whitfield, PE",
+    "ENG_EMAIL": "dana.whitfield@riverbend.example",
+    "START_DATE": "2027-03-30"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -120.9676656,
+      37.5530042
+     ],
+     [
+      -120.9676163,
+      37.5548163
+     ]
+    ]
+   },
+   "properties": {
+    "CIP_NO": "CIP 26-104",
+    "PROJECT": "Cedar St Water Main Replacement",
+    "TREATMENT": "Utility work",
+    "SEGMENT": "Segment 3 of 5",
+    "FY": "FY 2026-27",
+    "ENGINEER": "Dana Whitfield, PE",
+    "ENG_EMAIL": "dana.whitfield@riverbend.example",
+    "START_DATE": "2027-03-30"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -120.9676163,
+      37.5548163
+     ],
+     [
+      -120.9675671,
+      37.5566284
+     ]
+    ]
+   },
+   "properties": {
+    "CIP_NO": "CIP 26-104",
+    "PROJECT": "Cedar St Water Main Replacement",
+    "TREATMENT": "Utility work",
+    "SEGMENT": "Segment 4 of 5",
+    "FY": "FY 2026-27",
+    "ENGINEER": "Dana Whitfield, PE",
+    "ENG_EMAIL": "dana.whitfield@riverbend.example",
+    "START_DATE": "2027-03-30"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -120.9675671,
+      37.5566284
+     ],
+     [
+      -120.9675179,
+      37.5584405
+     ]
+    ]
+   },
+   "properties": {
+    "CIP_NO": "CIP 26-104",
+    "PROJECT": "Cedar St Water Main Replacement",
+    "TREATMENT": "Utility work",
+    "SEGMENT": "Segment 5 of 5",
+    "FY": "FY 2026-27",
+    "ENGINEER": "Dana Whitfield, PE",
+    "ENG_EMAIL": "dana.whitfield@riverbend.example",
+    "START_DATE": "2027-03-30"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -120.9607879,
+      37.5546985
+     ],
+     [
+      -120.9585117,
+      37.5546592
+     ]
+    ]
+   },
+   "properties": {
+    "CIP_NO": "CIP 26-105",
+    "PROJECT": "7th Ave Overlay",
+    "TREATMENT": "Paving and resurfacing",
+    "SEGMENT": "Segment 1 of 4",
+    "FY": "FY 2026-27",
+    "ENGINEER": "Marcus Ochoa, PE",
+    "ENG_EMAIL": "marcus.ochoa@riverbend.example",
+    "START_DATE": "2027-04-18"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -120.9585117,
+      37.5546592
+     ],
+     [
+      -120.9562356,
+      37.5546198
+     ]
+    ]
+   },
+   "properties": {
+    "CIP_NO": "CIP 26-105",
+    "PROJECT": "7th Ave Overlay",
+    "TREATMENT": "Paving and resurfacing",
+    "SEGMENT": "Segment 2 of 4",
+    "FY": "FY 2026-27",
+    "ENGINEER": "Marcus Ochoa, PE",
+    "ENG_EMAIL": "marcus.ochoa@riverbend.example",
+    "START_DATE": "2027-04-18"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -120.9562356,
+      37.5546198
+     ],
+     [
+      -120.9539594,
+      37.5545803
+     ]
+    ]
+   },
+   "properties": {
+    "CIP_NO": "CIP 26-105",
+    "PROJECT": "7th Ave Overlay",
+    "TREATMENT": "Paving and resurfacing",
+    "SEGMENT": "Segment 3 of 4",
+    "FY": "FY 2026-27",
+    "ENGINEER": "Marcus Ochoa, PE",
+    "ENG_EMAIL": "marcus.ochoa@riverbend.example",
+    "START_DATE": "2027-04-18"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -120.9539594,
+      37.5545803
+     ],
+     [
+      -120.9516833,
+      37.5545409
+     ]
+    ]
+   },
+   "properties": {
+    "CIP_NO": "CIP 26-105",
+    "PROJECT": "7th Ave Overlay",
+    "TREATMENT": "Paving and resurfacing",
+    "SEGMENT": "Segment 4 of 4",
+    "FY": "FY 2026-27",
+    "ENGINEER": "Marcus Ochoa, PE",
+    "ENG_EMAIL": "marcus.ochoa@riverbend.example",
+    "START_DATE": "2027-04-18"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -120.9565326,
+      37.5437471
+     ],
+     [
+      -120.9564831,
+      37.5455592
+     ]
+    ]
+   },
+   "properties": {
+    "CIP_NO": "CIP 26-106",
+    "PROJECT": "Hazel St Reconstruction",
+    "TREATMENT": "Street reconstruction",
+    "SEGMENT": "Segment 1 of 4",
+    "FY": "FY 2026-27",
+    "ENGINEER": "Priya Natarajan, PE",
+    "ENG_EMAIL": "priya.natarajan@riverbend.example",
+    "START_DATE": "2027-05-07"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -120.9564831,
+      37.5455592
+     ],
+     [
+      -120.9564336,
+      37.5473713
+     ]
+    ]
+   },
+   "properties": {
+    "CIP_NO": "CIP 26-106",
+    "PROJECT": "Hazel St Reconstruction",
+    "TREATMENT": "Street reconstruction",
+    "SEGMENT": "Segment 2 of 4",
+    "FY": "FY 2026-27",
+    "ENGINEER": "Priya Natarajan, PE",
+    "ENG_EMAIL": "priya.natarajan@riverbend.example",
+    "START_DATE": "2027-05-07"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -120.9564336,
+      37.5473713
+     ],
+     [
+      -120.9563841,
+      37.5491834
+     ]
+    ]
+   },
+   "properties": {
+    "CIP_NO": "CIP 26-106",
+    "PROJECT": "Hazel St Reconstruction",
+    "TREATMENT": "Street reconstruction",
+    "SEGMENT": "Segment 3 of 4",
+    "FY": "FY 2026-27",
+    "ENGINEER": "Priya Natarajan, PE",
+    "ENG_EMAIL": "priya.natarajan@riverbend.example",
+    "START_DATE": "2027-05-07"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -120.9563841,
+      37.5491834
+     ],
+     [
+      -120.9563346,
+      37.5509956
+     ]
+    ]
+   },
+   "properties": {
+    "CIP_NO": "CIP 26-106",
+    "PROJECT": "Hazel St Reconstruction",
+    "TREATMENT": "Street reconstruction",
+    "SEGMENT": "Segment 4 of 4",
+    "FY": "FY 2026-27",
+    "ENGINEER": "Priya Natarajan, PE",
+    "ENG_EMAIL": "priya.natarajan@riverbend.example",
+    "START_DATE": "2027-05-07"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -120.9698925,
+      37.5548555
+     ],
+     [
+      -120.9698433,
+      37.5566676
+     ]
+    ]
+   },
+   "properties": {
+    "CIP_NO": "CIP 26-107",
+    "PROJECT": "Birch St Curb Ramps and Sidewalk",
+    "TREATMENT": "Curb, gutter and sidewalk",
+    "SEGMENT": "Segment 1 of 3",
+    "FY": "FY 2026-27",
+    "ENGINEER": "Dana Whitfield, PE",
+    "ENG_EMAIL": "dana.whitfield@riverbend.example",
+    "START_DATE": "2027-05-26"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -120.9698433,
+      37.5566676
+     ],
+     [
+      -120.9697941,
+      37.5584797
+     ]
+    ]
+   },
+   "properties": {
+    "CIP_NO": "CIP 26-107",
+    "PROJECT": "Birch St Curb Ramps and Sidewalk",
+    "TREATMENT": "Curb, gutter and sidewalk",
+    "SEGMENT": "Segment 2 of 3",
+    "FY": "FY 2026-27",
+    "ENGINEER": "Dana Whitfield, PE",
+    "ENG_EMAIL": "dana.whitfield@riverbend.example",
+    "START_DATE": "2027-05-26"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -120.9697941,
+      37.5584797
+     ],
+     [
+      -120.969745,
+      37.5602918
+     ]
+    ]
+   },
+   "properties": {
+    "CIP_NO": "CIP 26-107",
+    "PROJECT": "Birch St Curb Ramps and Sidewalk",
+    "TREATMENT": "Curb, gutter and sidewalk",
+    "SEGMENT": "Segment 3 of 3",
+    "FY": "FY 2026-27",
+    "ENGINEER": "Dana Whitfield, PE",
+    "ENG_EMAIL": "dana.whitfield@riverbend.example",
+    "START_DATE": "2027-05-26"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -120.9584623,
+      37.5564713
+     ],
+     [
+      -120.9584128,
+      37.5582834
+     ]
+    ]
+   },
+   "properties": {
+    "CIP_NO": "CIP 25-088",
+    "PROJECT": "Grove St Overlay",
+    "TREATMENT": "Paving and resurfacing",
+    "SEGMENT": "Segment 1 of 2",
+    "FY": "FY 2025-26",
+    "ENGINEER": "Marcus Ochoa, PE",
+    "ENG_EMAIL": "marcus.ochoa@riverbend.example",
+    "START_DATE": "2027-06-14"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -120.9584128,
+      37.5582834
+     ],
+     [
+      -120.9583633,
+      37.5600955
+     ]
+    ]
+   },
+   "properties": {
+    "CIP_NO": "CIP 25-088",
+    "PROJECT": "Grove St Overlay",
+    "TREATMENT": "Paving and resurfacing",
+    "SEGMENT": "Segment 2 of 2",
+    "FY": "FY 2025-26",
+    "ENGINEER": "Marcus Ochoa, PE",
+    "ENG_EMAIL": "marcus.ochoa@riverbend.example",
+    "START_DATE": "2027-06-14"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -120.9720704,
+      37.5585188
+     ],
+     [
+      -120.9697941,
+      37.5584797
+     ]
+    ]
+   },
+   "properties": {
+    "CIP_NO": "CIP 26-108",
+    "PROJECT": "9th Ave Sewer Rehabilitation",
+    "TREATMENT": "Utility work",
+    "SEGMENT": "Segment 1 of 5",
+    "FY": "FY 2026-27",
+    "ENGINEER": "Priya Natarajan, PE",
+    "ENG_EMAIL": "priya.natarajan@riverbend.example",
+    "START_DATE": "2027-07-03"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -120.9697941,
+      37.5584797
+     ],
+     [
+      -120.9675179,
+      37.5584405
+     ]
+    ]
+   },
+   "properties": {
+    "CIP_NO": "CIP 26-108",
+    "PROJECT": "9th Ave Sewer Rehabilitation",
+    "TREATMENT": "Utility work",
+    "SEGMENT": "Segment 2 of 5",
+    "FY": "FY 2026-27",
+    "ENGINEER": "Priya Natarajan, PE",
+    "ENG_EMAIL": "priya.natarajan@riverbend.example",
+    "START_DATE": "2027-07-03"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -120.9675179,
+      37.5584405
+     ],
+     [
+      -120.9652416,
+      37.5584013
+     ]
+    ]
+   },
+   "properties": {
+    "CIP_NO": "CIP 26-108",
+    "PROJECT": "9th Ave Sewer Rehabilitation",
+    "TREATMENT": "Utility work",
+    "SEGMENT": "Segment 3 of 5",
+    "FY": "FY 2026-27",
+    "ENGINEER": "Priya Natarajan, PE",
+    "ENG_EMAIL": "priya.natarajan@riverbend.example",
+    "START_DATE": "2027-07-03"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -120.9652416,
+      37.5584013
+     ],
+     [
+      -120.9629653,
+      37.558362
+     ]
+    ]
+   },
+   "properties": {
+    "CIP_NO": "CIP 26-108",
+    "PROJECT": "9th Ave Sewer Rehabilitation",
+    "TREATMENT": "Utility work",
+    "SEGMENT": "Segment 4 of 5",
+    "FY": "FY 2026-27",
+    "ENGINEER": "Priya Natarajan, PE",
+    "ENG_EMAIL": "priya.natarajan@riverbend.example",
+    "START_DATE": "2027-07-03"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -120.9629653,
+      37.558362
+     ],
+     [
+      -120.9606891,
+      37.5583227
+     ]
+    ]
+   },
+   "properties": {
+    "CIP_NO": "CIP 26-108",
+    "PROJECT": "9th Ave Sewer Rehabilitation",
+    "TREATMENT": "Utility work",
+    "SEGMENT": "Segment 5 of 5",
+    "FY": "FY 2026-27",
+    "ENGINEER": "Priya Natarajan, PE",
+    "ENG_EMAIL": "priya.natarajan@riverbend.example",
+    "START_DATE": "2027-07-03"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -120.9610842,
+      37.5438258
+     ],
+     [
+      -120.9610348,
+      37.5456379
+     ]
+    ]
+   },
+   "properties": {
+    "CIP_NO": "CIP 26-109",
+    "PROJECT": "Fir St Chip Seal",
+    "TREATMENT": "Slurry or chip seal",
+    "SEGMENT": "Segment 1 of 3",
+    "FY": "FY 2026-27",
+    "ENGINEER": "Dana Whitfield, PE",
+    "ENG_EMAIL": "dana.whitfield@riverbend.example",
+    "START_DATE": "2027-07-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -120.9610348,
+      37.5456379
+     ],
+     [
+      -120.9609854,
+      37.5474501
+     ]
+    ]
+   },
+   "properties": {
+    "CIP_NO": "CIP 26-109",
+    "PROJECT": "Fir St Chip Seal",
+    "TREATMENT": "Slurry or chip seal",
+    "SEGMENT": "Segment 2 of 3",
+    "FY": "FY 2026-27",
+    "ENGINEER": "Dana Whitfield, PE",
+    "ENG_EMAIL": "dana.whitfield@riverbend.example",
+    "START_DATE": "2027-07-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -120.9609854,
+      37.5474501
+     ],
+     [
+      -120.960936,
+      37.5492622
+     ]
+    ]
+   },
+   "properties": {
+    "CIP_NO": "CIP 26-109",
+    "PROJECT": "Fir St Chip Seal",
+    "TREATMENT": "Slurry or chip seal",
+    "SEGMENT": "Segment 3 of 3",
+    "FY": "FY 2026-27",
+    "ENGINEER": "Dana Whitfield, PE",
+    "ENG_EMAIL": "dana.whitfield@riverbend.example",
+    "START_DATE": "2027-07-22"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -120.9542072,
+      37.5455198
+     ],
+     [
+      -120.9541577,
+      37.5473319
+     ]
+    ]
+   },
+   "properties": {
+    "CIP_NO": "CIP 26-110",
+    "PROJECT": "Ivy St Mill and Fill",
+    "TREATMENT": "Paving and resurfacing",
+    "SEGMENT": "Segment 1 of 3",
+    "FY": "FY 2026-27",
+    "ENGINEER": "Marcus Ochoa, PE",
+    "ENG_EMAIL": "marcus.ochoa@riverbend.example",
+    "START_DATE": "2027-08-10"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -120.9541577,
+      37.5473319
+     ],
+     [
+      -120.9541081,
+      37.549144
+     ]
+    ]
+   },
+   "properties": {
+    "CIP_NO": "CIP 26-110",
+    "PROJECT": "Ivy St Mill and Fill",
+    "TREATMENT": "Paving and resurfacing",
+    "SEGMENT": "Segment 2 of 3",
+    "FY": "FY 2026-27",
+    "ENGINEER": "Marcus Ochoa, PE",
+    "ENG_EMAIL": "marcus.ochoa@riverbend.example",
+    "START_DATE": "2027-08-10"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -120.9541081,
+      37.549144
+     ],
+     [
+      -120.9540586,
+      37.5509561
+     ]
+    ]
+   },
+   "properties": {
+    "CIP_NO": "CIP 26-110",
+    "PROJECT": "Ivy St Mill and Fill",
+    "TREATMENT": "Paving and resurfacing",
+    "SEGMENT": "Segment 3 of 3",
+    "FY": "FY 2026-27",
+    "ENGINEER": "Marcus Ochoa, PE",
+    "ENG_EMAIL": "marcus.ochoa@riverbend.example",
+    "START_DATE": "2027-08-10"
+   }
+  }
+ ]
+}

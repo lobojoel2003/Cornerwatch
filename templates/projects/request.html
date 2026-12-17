@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Perpetuation request · {{ project.number }}{% endblock %}
+{% block content %}
+<div class="breadcrumb"><a href="{% url 'project-list' %}">Projects</a> / <a href="{{ project.get_absolute_url }}">{{ project.number }}</a> / Request</div>
+<div class="pagehead"><div><div class="eyebrow">{% if previous %}Reminder{% else %}Perpetuation request{% endif %}</div><h1>{{ project.name }}</h1><p>{{ project.countdown_label }}{% if project.start_date %} · {{ project.start_date|date:"M j, Y" }}{% endif %}</p></div></div>
+<div class="grid grid--2">
+  <section class="card">
+    <div class="card__head"><h2>{{ targets|length }} monument{{ targets|length|pluralize }} need references</h2></div>
+    <div class="card__body card__body--flush table-wrap">
+      {% if targets %}
+      <table class="table">
+        <thead><tr><th>Monument</th><th>Type</th><th>Location</th><th>Status</th></tr></thead>
+        <tbody>{% for p in targets %}
+          <tr><td class="id">{{ p.monument.identifier }}</td><td class="small">{{ p.monument.get_kind_display }}<span class="cell-sub">{{ p.monument.corner_type }}</span></td><td class="mono small">{{ p.monument.geom.y|floatformat:6 }}, {{ p.monument.geom.x|floatformat:6 }}</td><td><span class="pill pill--{{ p.status }}">{{ p.get_status_display }}</span></td></tr>
+        {% endfor %}</tbody>
+      </table>
+      {% else %}<div class="empty">Every monument in this project is already referenced.</div>{% endif %}
+    </div>
+  </section>
+  <section class="card">
+    <div class="card__head"><h2>Send to the project engineer</h2></div>
+    <div class="card__body">
+      {% if previous %}<div class="callout" style="margin-bottom:14px">Last sent {{ previous.sent_at|date:"M j, Y" }} to {{ previous.recipient_email }}{% if previous.acknowledged_at %}, acknowledged {{ previous.acknowledged_at|date:"M j" }}{% else %}, not yet acknowledged{% endif %}.</div>{% endif %}
+      <form method="post" class="form">
+        {% csrf_token %}
+        {% include "partials/field.html" with field=form.recipient_name %}
+        {% include "partials/field.html" with field=form.recipient_email %}
+        {% include "partials/field.html" with field=form.cc %}
+        {% include "partials/field.html" with field=form.note %}
+        <p class="small muted">The email cites the monument preservation requirement, lists every monument with coordinates, attaches a CSV, links to the field packet and asks the engineer to acknowledge. Monuments move to <em>Requested</em>.</p>
+        <div class="btn-row"><button class="btn btn--primary" type="submit"{% if not targets %} disabled{% endif %}>Send {% if previous %}reminder{% else %}request{% endif %}</button><a class="btn" href="{{ project.get_absolute_url }}">Cancel</a></div>
+      </form>
+    </div>
+  </section>
+</div>
+{% endblock %}

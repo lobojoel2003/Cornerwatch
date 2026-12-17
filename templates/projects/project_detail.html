@@ -1,0 +1,201 @@
+{% extends "base.html" %}{% load static cornerwatch humanize %}
+{% block title %}{{ project.number }} {{ project.name }}{% endblock %}
+{% block head %}<link rel="stylesheet" href="{% static 'vendor/maplibre-gl/maplibre-gl.css' %}">{% endblock %}
+{% block content %}
+<div class="breadcrumb"><a href="{% url 'project-list' %}">Projects</a> / {{ project.number }}</div>
+<div class="hero">
+  {% countdown project "lg" %}
+  <div>
+    <h1>{{ project.name }}</h1>
+    <div class="meta">
+      <span class="mono">{{ project.number }}</span>
+      <span>{{ project.get_kind_display }}</span>
+      {% if project.fiscal_year %}<span>{{ project.fiscal_year }}</span>{% endif %}
+      <span>{{ project.countdown_label }}{% if project.start_date %} · {{ project.start_date|date:"M j, Y" }}{% endif %}</span>
+      <span class="pill pill--stage-{{ project.stage }}">{{ project.get_stage_display }}</span>
+    </div>
+  </div>
+  <div class="btn-row">
+    {% if not project.is_closed %}
+      {% if project.n_total %}<a class="btn" href="{% url 'project-field' project.pk %}">Field packet</a>{% endif %}
+      {% if perms.projects.send_request and project.n_waiting %}<a class="btn btn--primary" href="{% url 'project-request' project.pk %}">{% if requests %}Send reminder{% else %}Send perpetuation request{% endif %}</a>{% endif %}
+      {% if perms.projects.add_cornerrecord and project.n_total %}<a class="btn{% if not project.n_waiting %} btn--primary{% endif %}" href="{% url 'record-upload' project.pk %}">Upload corner record</a>{% endif %}
+    {% endif %}
+  </div>
+</div>
+
+{% if not project.is_closed %}
+  {% if urgency == "overdue" %}
+  <div class="callout callout--danger" style="margin-bottom:18px"><strong>Construction has started</strong> but {{ project.n_waiting }} monument{{ project.n_waiting|pluralize }} {{ project.n_waiting|pluralize:"has,have" }} not been referenced. Confirm with the project engineer that ties were taken before the surface was disturbed.</div>
+  {% elif urgency == "critical" %}
+  <div class="callout" style="margin-bottom:18px"><strong>Starts in {{ days }} day{{ days|pluralize }}.</strong> {{ project.n_waiting }} monument{{ project.n_waiting|pluralize }} still need{{ project.n_waiting|pluralize:"s," }} references before work begins.</div>
+  {% elif project.stage == "ready" %}
+  <div class="callout callout--ok" style="margin-bottom:18px"><strong>Every monument has its post-construction corner record.</strong> This project can be closed.</div>
+  {% endif %}
+{% else %}
+  <div class="callout callout--ok" style="margin-bottom:18px">Closed {{ project.closed_at|date:"M j, Y" }}{% if project.closed_by %} by {{ project.closed_by.get_full_name|default:project.closed_by.username }}{% endif %}. All corner records are on file.</div>
+{% endif %}
+
+<section class="card" style="margin-bottom:18px">
+  <div class="card__body">
+    <div class="steps" aria-label="Lifecycle progress">
+      {% for key, label, count in steps %}
+      <div class="step{% if count and count == project.n_total %} step--done{% endif %}" style="--step-color: var(--s-{{ key }})">
+        <div class="step__label">{{ label }}</div>
+        <div class="step__value">{{ count }}<small> / {{ project.n_total }}</small></div>
+        <div class="step__bar" style="width: {{ count|pct:project.n_total }}%"></div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<div class="grid grid--2">
+  <div>
+    <section class="card">
+      <div class="card__head"><h2>Work zone</h2>
+        <span class="btn-row">
+          <a class="small" href="{% url 'map' %}?project={{ project.pk }}">Open in map</a>
+          <a class="small" href="{% url 'project-export' project.pk 'csv' %}">CSV</a>
+          <a class="small" href="{% url 'project-export' project.pk 'geojson' %}">GeoJSON</a>
+        </span>
+      </div>
+      <div class="minimap" id="minimap" aria-label="Map of the work zone"></div>
+    </section>
+
+    <section class="card">
+      <div class="card__head"><h2>Monuments in the work zone</h2><span class="muted small">{{ project.n_total }} active{% if perpetuations|length != project.n_total %}, {{ perpetuations|length|add:"0" }} total{% endif %}</span></div>
+      <div class="card__body card__body--flush table-wrap">
+        {% if perpetuations %}
+        <table class="table">
+          <thead><tr><th>Monument</th><th>Status</th><th class="num">Ties</th><th class="num">Photos</th><th>Records</th><th></th></tr></thead>
+          <tbody>
+          {% for p in perpetuations %}
+          <tr>
+            <td><a class="id" href="{{ p.monument.get_absolute_url }}">{{ p.monument.identifier }}</a>{% if p.monument.priority %} <span class="tag">Priority</span>{% endif %}
+              <span class="cell-sub">{{ p.monument.get_kind_display }}{% if p.monument.corner_type %} · {{ p.monument.corner_type }}{% endif %}{% if p.distance_ft > 0.5 %} · {{ p.distance_ft|floatformat:0 }} ft outside zone{% endif %}</span>
+              {% if not p.in_zone %}<span class="cell-sub" style="color:var(--c-critical)">No longer inside the work zone</span>{% endif %}
+              {% if p.status == "excluded" %}<span class="cell-sub">Excluded: {{ p.excluded_reason }}</span>{% endif %}
+            </td>
+            <td><span class="pill pill--{{ p.status }}">{{ p.get_status_display }}</span></td>
+            <td class="num">{{ p.n_ties }}</td>
+            <td class="num">{{ p.n_photos }}</td>
+            <td class="small nowrap">{% if p.n_pre_records %}Pre ✓{% else %}<span class="muted">Pre –</span>{% endif %} · {% if p.n_post_records %}Post ✓{% else %}<span class="muted">Post –</span>{% endif %}</td>
+            <td class="nowrap">
+              {% if not project.is_closed and perms.projects.exclude_monument %}
+                {% if p.status == "excluded" %}
+                  <form method="post" action="{% url 'perpetuation-restore' p.pk %}">{% csrf_token %}<button class="linkbtn small" type="submit">Restore</button></form>
+                {% elif p.status != "filed" %}
+                  <details class="inline-form"><summary>Exclude…</summary>
+                    <form method="post" action="{% url 'perpetuation-exclude' p.pk %}">{% csrf_token %}
+                      <textarea name="reason" rows="2" required placeholder="Reason, e.g. outside limits of work"></textarea>
+                      <button class="btn btn--sm" type="submit">Exclude</button>
+                    </form>
+                  </details>
+                {% endif %}
+              {% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+        {% else %}
+        <div class="empty">No monuments fall inside this work zone. {% if perms.projects.close_project and not project.is_closed %}The project can be closed.{% endif %}</div>
+        {% endif %}
+      </div>
+    </section>
+
+    {% if records %}
+    <section class="card">
+      <div class="card__head"><h2>Corner records</h2></div>
+      <div class="card__body card__body--flush table-wrap">
+        <table class="table">
+          <thead><tr><th>Record</th><th>Phase</th><th>Filed</th><th>Surveyor</th><th>Covers</th></tr></thead>
+          <tbody>
+          {% for r in records %}
+          <tr>
+            <td><a class="id" href="{{ r.document.url }}">{{ r.county_number|default:r.original_filename }}</a><span class="cell-sub">uploaded {{ r.uploaded_at|date:"M j, Y" }}</span></td>
+            <td>{{ r.get_phase_display }}</td>
+            <td class="nowrap">{{ r.filed_on|date:"M j, Y"|default:"–" }}</td>
+            <td>{{ r.surveyor_name }}{% if r.license_number %}<span class="cell-sub">{{ r.license_number }}</span>{% endif %}</td>
+            <td class="small">{% for p in r.perpetuations.all %}<span class="mono">{{ p.monument.identifier }}</span>{% if not forloop.last %}, {% endif %}{% endfor %}</td>
+          </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+    {% endif %}
+  </div>
+
+  <div>
+    <section class="card">
+      <div class="card__head"><h2>Project</h2>{% if perms.projects.change_project and not project.is_closed %}<a class="small" href="{% url 'project-edit' project.pk %}">Edit</a>{% endif %}</div>
+      <div class="card__body">
+        <dl class="facts">
+          <dt>Engineer</dt><dd>{{ project.engineer_name|default:"–" }}{% if project.engineer_email %}<br><a href="mailto:{{ project.engineer_email }}">{{ project.engineer_email }}</a>{% endif %}</dd>
+          <dt>Contractor</dt><dd>{{ project.contractor|default:"–" }}</dd>
+          <dt>Agency</dt><dd>{{ project.agency|default:"–" }}</dd>
+          <dt>Construction</dt><dd>{{ project.start_date|date:"M j, Y"|default:"not scheduled" }}{% if project.end_date %} – {{ project.end_date|date:"M j, Y" }}{% endif %}</dd>
+          {% if project.description %}<dt>Scope</dt><dd>{{ project.description }}</dd>{% endif %}
+          {% if project.import_batch %}<dt>Source</dt><dd><a href="{{ project.import_batch.get_absolute_url }}">{{ project.import_batch.source_name }}</a></dd>{% endif %}
+        </dl>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card__head"><h2>Requests</h2></div>
+      {% if requests %}
+      <ul class="list-plain">
+        {% for r in requests %}
+        <li><span>{{ r.get_kind_display }} to {{ r.recipient_name|default:r.recipient_email }}<span class="cell-sub">{{ r.sent_at|date:"M j, Y" }} · {{ r.monument_count }} monument{{ r.monument_count|pluralize }}</span></span>
+          {% if r.acknowledged_at %}<span class="pill pill--filed" title="{{ r.acknowledgment_note }}">Acknowledged {{ r.acknowledged_at|date:"M j" }}</span>{% else %}<span class="pill pill--requested">Awaiting reply</span>{% endif %}</li>
+        {% endfor %}
+      </ul>
+      {% else %}<div class="empty">No request sent yet.</div>{% endif %}
+    </section>
+
+    {% if perms.projects.close_project %}
+    <section class="card">
+      <div class="card__head"><h2>Close out</h2></div>
+      <div class="card__body">
+        {% if project.is_closed %}
+          <p class="muted">This project is closed.</p>
+          <form method="post" action="{% url 'project-reopen' project.pk %}">{% csrf_token %}<button class="btn btn--sm" type="submit">Reopen project</button></form>
+        {% elif blockers %}
+          <p class="small">A project closes only when every monument has a post-construction corner record. Still waiting on:</p>
+          <p class="small mono">{% for p in blockers|slice:":12" %}{{ p.monument.identifier }}{% if not forloop.last %}, {% endif %}{% endfor %}{% if blockers|length > 12 %} and {{ blockers|length|add:"-12" }} more{% endif %}</p>
+          <button class="btn is-disabled" type="button" disabled>Close project</button>
+        {% else %}
+          <form method="post" action="{% url 'project-close' project.pk %}" onsubmit="return confirm('Close {{ project.number|escapejs }}? Every monument has its corner record.');">{% csrf_token %}
+            <button class="btn btn--primary" type="submit">Close project</button>
+          </form>
+        {% endif %}
+        {% if not project.is_closed and perms.projects.change_project %}
+        <form method="post" action="{% url 'project-rematch' project.pk %}" style="margin-top:10px">{% csrf_token %}<button class="linkbtn small" type="submit">Re-match monuments to the work zone</button></form>
+        {% endif %}
+      </div>
+    </section>
+    {% endif %}
+
+    <section class="card">
+      <div class="card__head"><h2>Timeline</h2></div>
+      <div class="card__body">
+        {% if events %}
+        <ul class="timeline">
+          {% for e in events %}
+          <li class="ev-{{ e.kind }}">{{ e.message }}<time datetime="{{ e.created_at|date:'c' }}">{{ e.created_at|date:"M j, Y" }}{% if e.actor %} · {{ e.actor.get_full_name|default:e.actor.username }}{% endif %}</time></li>
+          {% endfor %}
+        </ul>
+        {% else %}<div class="empty">Nothing yet.</div>{% endif %}
+      </div>
+    </section>
+  </div>
+</div>
+{{ map_config|json_script:"map-config" }}
+{% endblock %}
+{% block scripts %}
+<script src="{% static 'vendor/maplibre-gl/maplibre-gl.js' %}"></script>
+<script src="{% static 'js/mapstyle.js' %}"></script>
+<script src="{% static 'js/minimap.js' %}"></script>
+{% endblock %}
