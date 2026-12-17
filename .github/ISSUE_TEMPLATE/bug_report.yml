@@ -1,0 +1,28 @@
+name: Bug report
+description: Something in Cornerwatch does not work as described.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected and what happened instead.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: The footer or /version.json shows it, e.g. v1.0.0 (build 12, 1a2b3c4d5e6f).
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options: [Import, Matching, Map, Requests and email, Field packet / offline, Corner records, Deployment, Other]
+  - type: textarea
+    id: data
+    attributes:
+      label: Sample data
+      description: If an import fails, attach a few anonymised rows or describe the columns and coordinate system.

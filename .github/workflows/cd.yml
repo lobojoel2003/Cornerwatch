@@ -1,0 +1,85 @@
+name: CD
+
+# Continuous delivery: every green build of main is published to GitHub Container
+# Registry as ghcr.io/<owner>/cornerwatch:edge (plus immutable sha- and build- tags).
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+  packages: write
+  id-token: write
+  attestations: write
+
+concurrency:
+  group: cd-edge
+  cancel-in-progress: false
+
+jobs:
+  publish-edge:
+    name: Publish edge image
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          fetch-depth: 0
+      - name: Build metadata
+        id: meta
+        run: |
+          {
+            echo "image=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/cornerwatch"
+            echo "version=$(python3 -c 'import cornerwatch; print(cornerwatch.__version__)')"
+            echo "build=$(git rev-list --count HEAD)"
+            echo "short=$(git rev-parse --short=12 HEAD)"
+            echo "created=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          } >> "$GITHUB_OUTPUT"
+      - uses: docker/setup-qemu-action@v3
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build and push
+        id: push
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          platforms: linux/amd64,linux/arm64
+          push: true
+          provenance: mode=max
+          sbom: true
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+          tags: |
+            ${{ steps.meta.outputs.image }}:edge
+            ${{ steps.meta.outputs.image }}:sha-${{ steps.meta.outputs.short }}
+            ${{ steps.meta.outputs.image }}:${{ steps.meta.outputs.version }}-build.${{ steps.meta.outputs.build }}
+          build-args: |
+            VERSION=${{ steps.meta.outputs.version }}-build.${{ steps.meta.outputs.build }}
+            CORNERWATCH_BUILD=${{ steps.meta.outputs.build }}
+            CORNERWATCH_COMMIT=${{ github.event.workflow_run.head_sha }}
+            CORNERWATCH_BUILT_AT=${{ steps.meta.outputs.created }}
+            CORNERWATCH_CHANNEL=edge
+      - name: Attest build provenance
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-name: ${{ steps.meta.outputs.image }}
+          subject-digest: ${{ steps.push.outputs.digest }}
+          push-to-registry: true
+      - name: Summary
+        run: |
+          {
+            echo "### Published edge image"
+            echo ""
+            echo "- \`${{ steps.meta.outputs.image }}:edge\`"
+            echo "- \`${{ steps.meta.outputs.image }}:sha-${{ steps.meta.outputs.short }}\`"
+            echo "- \`${{ steps.meta.outputs.image }}:${{ steps.meta.outputs.version }}-build.${{ steps.meta.outputs.build }}\`"
+            echo "- digest \`${{ steps.push.outputs.digest }}\`"
+          } >> "$GITHUB_STEP_SUMMARY"

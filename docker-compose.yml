@@ -1,0 +1,64 @@
+# Run Cornerwatch locally with PostGIS:
+#   docker compose up --build
+# then open http://localhost:8000 and sign in as "coordinator" / "cornerwatch-demo".
+# Set CORNERWATCH_DEMO=0 to start with an empty database.
+
+services:
+  db:
+    image: postgis/postgis:17-3.5
+    environment:
+      POSTGRES_DB: cornerwatch
+      POSTGRES_USER: cornerwatch
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-cornerwatch}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cornerwatch -d cornerwatch"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+  web:
+    build:
+      context: .
+      args:
+        VERSION: local
+    image: ghcr.io/lobojoel2003/cornerwatch:${CORNERWATCH_TAG:-latest}
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgis://cornerwatch:${POSTGRES_PASSWORD:-cornerwatch}@db:5432/cornerwatch
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:-local-compose-only-change-me}
+      DJANGO_ALLOWED_HOSTS: ${DJANGO_ALLOWED_HOSTS:-localhost,127.0.0.1}
+      DJANGO_SECURE: ${DJANGO_SECURE:-0}
+      CORNERWATCH_SITE_URL: ${CORNERWATCH_SITE_URL:-http://localhost:8000}
+      CORNERWATCH_AGENCY_NAME: ${CORNERWATCH_AGENCY_NAME:-County Surveyor's Office}
+      CORNERWATCH_DEMO: ${CORNERWATCH_DEMO:-1}
+      CORNERWATCH_BASEMAP_TILES: ${CORNERWATCH_BASEMAP_TILES:-}
+      CORNERWATCH_BASEMAP_ATTRIBUTION: ${CORNERWATCH_BASEMAP_ATTRIBUTION:-}
+      DJANGO_EMAIL_BACKEND: ${DJANGO_EMAIL_BACKEND:-django.core.mail.backends.console.EmailBackend}
+    ports:
+      - "8000:8000"
+    volumes:
+      - media:/data/media
+    restart: unless-stopped
+
+  reminders:
+    image: ghcr.io/lobojoel2003/cornerwatch:${CORNERWATCH_TAG:-latest}
+    profiles: ["jobs"]
+    depends_on:
+      web:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgis://cornerwatch:${POSTGRES_PASSWORD:-cornerwatch}@db:5432/cornerwatch
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:-local-compose-only-change-me}
+      CORNERWATCH_MIGRATE: "0"
+      DJANGO_EMAIL_BACKEND: ${DJANGO_EMAIL_BACKEND:-django.core.mail.backends.console.EmailBackend}
+    command: ["sh", "-c", "while true; do python manage.py cornerwatch_reminders; sleep 86400; done"]
+    restart: unless-stopped
+
+volumes:
+  db-data:
+  media:
