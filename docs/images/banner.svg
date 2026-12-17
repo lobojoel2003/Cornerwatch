@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="300" viewBox="0 0 1280 300" role="img" aria-label="Cornerwatch: protecting survey monuments from road work">
+  <defs>
+    <pattern id="grid" width="64" height="64" patternUnits="userSpaceOnUse" patternTransform="rotate(-1.2)">
+      <path d="M64 0H0V64" fill="none" stroke="#24485a" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="fade" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#16303d" stop-opacity="1"/>
+      <stop offset="0.55" stop-color="#16303d" stop-opacity="0.92"/>
+      <stop offset="1" stop-color="#16303d" stop-opacity="0.1"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="300" rx="20" fill="#16303d"/>
+  <rect width="1280" height="300" rx="20" fill="url(#grid)"/>
+  <rect width="1280" height="300" rx="20" fill="url(#fade)"/>
+  <!-- a street with a work zone and monuments -->
+  <g transform="translate(860 0)">
+    <rect x="132" y="-10" width="44" height="320" fill="#e8590c" opacity="0.28"/>
+    <line x1="154" y1="-10" x2="154" y2="310" stroke="#e8590c" stroke-width="3"/>
+    <line x1="-20" y1="150" x2="440" y2="150" stroke="#3a6273" stroke-width="2"/>
+    <circle cx="154" cy="150" r="13" fill="#c0392b" stroke="#fff" stroke-width="3"/>
+    <circle cx="154" cy="62" r="11" fill="#0f8b8d" stroke="#fff" stroke-width="3"/>
+    <circle cx="154" cy="238" r="11" fill="#e8590c" stroke="#fff" stroke-width="3"/>
+    <circle cx="330" cy="150" r="7" fill="#6b7f99" stroke="#fff" stroke-width="2"/>
+    <rect x="186" y="96" rx="15" width="104" height="30" fill="#e8590c" stroke="#fff" stroke-width="3"/>
+    <text x="238" y="117" text-anchor="middle" font-family="-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif" font-size="16" font-weight="800" fill="#fff">9 days</text>
+  </g>
+  <!-- mark -->
+  <g transform="translate(72 86) scale(2)">
+    <path d="M10 22V10h12M42 10h12v12M54 42v12H42M22 54H10V42" fill="none" stroke="#7fd1c7" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="32" cy="32" r="14" fill="#e0b55a" stroke="#a8782a" stroke-width="2"/>
+    <circle cx="32" cy="32" r="9.5" fill="none" stroke="#a8782a" stroke-width="1.2" stroke-dasharray="2.2 2"/>
+    <path d="M32 26v12M26 32h12" stroke="#5a3f12" stroke-width="2.4" stroke-linecap="round"/>
+  </g>
+  <text x="232" y="150" font-family="-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif" font-size="62" font-weight="800" fill="#ffffff" letter-spacing="-1">Cornerwatch</text>
+  <text x="235" y="196" font-family="-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif" font-size="25" font-weight="500" fill="#cfdde4">Protecting survey monuments from road work</text>
+  <text x="235" y="236" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="16" fill="#e0b55a" letter-spacing="1">IDENTIFIED → REQUESTED → REFERENCED → RESET → RECORD FILED</text>
+</svg>
